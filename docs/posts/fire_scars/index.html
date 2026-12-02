@@ -237,7 +237,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#exploring-landsat-data" id="toc-exploring-landsat-data" class="nav-link" data-scroll-target="#exploring-landsat-data">Exploring Landsat data</a>
   <ul class="collapse">
   <li><a href="#exploration-summary-on-landsat-data" id="toc-exploration-summary-on-landsat-data" class="nav-link" data-scroll-target="#exploration-summary-on-landsat-data">Exploration summary on Landsat data</a></li>
-  <li><a href="#restoring-geospatial-information" id="toc-restoring-geospatial-information" class="nav-link" data-scroll-target="#restoring-geospatial-information">Restoring geospatial information</a></li>
+  <li><a href="#restoring-geospatial-information" id="toc-restoring-geospatial-information" class="nav-link" data-scroll-target="#restoring-geospatial-information">Restoring Geospatial information</a></li>
   </ul></li>
   <li><a href="#true-color-image" id="toc-true-color-image" class="nav-link" data-scroll-target="#true-color-image">True color image</a></li>
   <li><a href="#false-color" id="toc-false-color" class="nav-link" data-scroll-target="#false-color">False color</a></li>
@@ -286,7 +286,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="highlights" class="level3">
 <h3 class="anchored" data-anchor-id="highlights">Highlights</h3>
 <ul>
-<li>Retreived CRS using the correct column, <code>spatial_ref.crs_wkt</code>.</li>
+<li>Retrieved CRS using the correct column, <code>spatial_ref.crs_wkt</code>.</li>
 <li>Filling in <code>NaN</code> values with 0 for bands using RGB (visible light).</li>
 <li>Short-wave infrared, near-infrared, and red for a false color image of fire.</li>
 <li>Using <code>EJI</code> to cross-reference environmental burdens from the fires.</li>
@@ -331,7 +331,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>For this analysis, the geometry for the boundary information is needed for the perimeters.</li>
 </ul>
 <p><strong>Environmental Justice Index:</strong></p>
-<p>The 2024 Environmental Justice Index produced by the Centers of Disease Control and PRevention (CDC) and Agency for Toxic Substances and Disease Registry (ASTDR). It is a place-based tool that measures the impacts of environmental burden focusing on human health and equity.</p>
+<p>The 2024 Environmental Justice Index produced by the Centers of Disease Control and Prevention (CDC) and Agency for Toxic Substances and Disease Registry (ASTDR). It is a place-based tool that measures the impacts of environmental burden focusing on human health and equity.</p>
 <ul>
 <li>It can be retrieved here on the <a href="https://www.atsdr.cdc.gov/place-health/php/eji/index.html">CDC website</a></li>
 <li>The EJ Index has three core modules: Social vulnerability, Environmental burden, and Health vulnerability.</li>
@@ -387,7 +387,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>.shape()</code></li>
 </ul>
 <p>The data was explored using <code>.head()</code> as this gives shape, the column with their names and values. Though, using <code>.info</code> can get the same information as well as the <code>d.types</code>.</p>
-<div id="60a95495" class="cell" data-execution_count="3">
+<div id="fbd154dd" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display row for df</span></span>
@@ -456,7 +456,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="949fb15c" class="cell" data-execution_count="4">
+<div id="27f63397" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display row for df</span></span>
@@ -527,7 +527,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p><strong>Visualization for both perimeters</strong></p>
 <p>Use <code>.plot()</code> to get a preliminary view on both the fire perimeters.</p>
-<div id="9b6dc664" class="cell" data-execution_count="5">
+<div id="19839f03" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>,<span class="dv">7</span>))</span>
@@ -562,9 +562,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>CRS for both Palisades and Eaton is EPSG:4269.</li>
 <li>Both are geographic.</li>
 <li>Both will need to be reprojected in order to match the CRS of Landsat.</li>
-<li>Columns include location and geomerty, discovered using <code>.head()</code>.</li>
+<li>Columns include location and geometry, discovered using <code>.head()</code>.</li>
 </ul>
-<div id="de0dbe99" class="cell" data-execution_count="6">
+<div id="5be752ff" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Explore CRS for both Palisades and Eaton</span></span>
@@ -585,7 +585,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="exploring-landsat-data" class="level2">
 <h2 class="anchored" data-anchor-id="exploring-landsat-data">Exploring Landsat data</h2>
 <p>Here the data, <code>landsat</code>, is being called to show the corresponding information.</p>
-<div id="0e757907" class="cell" data-execution_count="7">
+<div id="fd196d53" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>landsat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -972,17 +972,17 @@ Data variables:
     blue         (y, x) float32 16MB ...
     nir08        (y, x) float32 16MB ...
     swir22       (y, x) float32 16MB ...
-    spatial_ref  int64 8B ...</pre><div class="xr-wrap" style="display:none"><div class="xr-header"><div class="xr-obj-type">xarray.Dataset</div></div><ul class="xr-sections"><li class="xr-section-item"><input id="section-6dd21be9-20ea-4af6-a81f-b2396d9eead7" class="xr-section-summary-in" type="checkbox" disabled=""><label for="section-6dd21be9-20ea-4af6-a81f-b2396d9eead7" class="xr-section-summary" title="Expand/collapse section">Dimensions:</label><div class="xr-section-inline-details"><ul class="xr-dim-list"><li><span class="xr-has-index">y</span>: 1418</li><li><span class="xr-has-index">x</span>: 2742</li></ul></div><div class="xr-section-details"></div></li><li class="xr-section-item"><input id="section-d184c1f9-9002-4b51-ad10-f3ef2cd88ead" class="xr-section-summary-in" type="checkbox" checked=""><label for="section-d184c1f9-9002-4b51-ad10-f3ef2cd88ead" class="xr-section-summary">Coordinates: <span>(3)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><ul class="xr-var-list"><li class="xr-var-item"><div class="xr-var-name"><span class="xr-has-index">y</span></div><div class="xr-var-dims">(y)</div><div class="xr-var-dtype">float64</div><div class="xr-var-preview xr-preview">3.799e+06 3.799e+06 ... 3.757e+06</div><input id="attrs-0086636e-c44a-4910-804e-71cd988c5cdf" class="xr-var-attrs-in" type="checkbox"><label for="attrs-0086636e-c44a-4910-804e-71cd988c5cdf" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-f6978a04-956e-482e-bb4d-950c8113aa0f" class="xr-var-data-in" type="checkbox"><label for="data-f6978a04-956e-482e-bb4d-950c8113aa0f" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>units :</span></dt><dd>metre</dd><dt><span>resolution :</span></dt><dd>-30.0</dd><dt><span>crs :</span></dt><dd>EPSG:32611</dd><dt><span>axis :</span></dt><dd>Y</dd><dt><span>long_name :</span></dt><dd>y coordinate of projection</dd><dt><span>standard_name :</span></dt><dd>projection_y_coordinate</dd></dl></div><div class="xr-var-data"><pre>array([3799050., 3799020., 3798990., ..., 3756600., 3756570., 3756540.])</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span class="xr-has-index">x</span></div><div class="xr-var-dims">(x)</div><div class="xr-var-dtype">float64</div><div class="xr-var-preview xr-preview">3.344e+05 3.344e+05 ... 4.166e+05</div><input id="attrs-d6d90d48-006e-4723-9d22-ca96f45bf340" class="xr-var-attrs-in" type="checkbox"><label for="attrs-d6d90d48-006e-4723-9d22-ca96f45bf340" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-df7c9860-a910-4cb0-a9d0-1a7e790826d8" class="xr-var-data-in" type="checkbox"><label for="data-df7c9860-a910-4cb0-a9d0-1a7e790826d8" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>units :</span></dt><dd>metre</dd><dt><span>resolution :</span></dt><dd>30.0</dd><dt><span>crs :</span></dt><dd>EPSG:32611</dd><dt><span>axis :</span></dt><dd>X</dd><dt><span>long_name :</span></dt><dd>x coordinate of projection</dd><dt><span>standard_name :</span></dt><dd>projection_x_coordinate</dd></dl></div><div class="xr-var-data"><pre>array([334410., 334440., 334470., ..., 416580., 416610., 416640.])</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span>time</span></div><div class="xr-var-dims">()</div><div class="xr-var-dtype">datetime64[ns]</div><div class="xr-var-preview xr-preview">...</div><input id="attrs-75cd7bd5-e93b-4eee-86a3-760803e26c52" class="xr-var-attrs-in" type="checkbox" disabled=""><label for="attrs-75cd7bd5-e93b-4eee-86a3-760803e26c52" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-8713b0e2-050f-493c-aa7a-8d2a3f7780ba" class="xr-var-data-in" type="checkbox"><label for="data-8713b0e2-050f-493c-aa7a-8d2a3f7780ba" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"></dl></div><div class="xr-var-data"><pre>[1 values with dtype=datetime64[ns]]</pre></div></li></ul></div></li><li class="xr-section-item"><input id="section-b10c0482-6c71-4a96-af97-66238e329079" class="xr-section-summary-in" type="checkbox" checked=""><label for="section-b10c0482-6c71-4a96-af97-66238e329079" class="xr-section-summary">Data variables: <span>(6)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><ul class="xr-var-list"><li class="xr-var-item"><div class="xr-var-name"><span>red</span></div><div class="xr-var-dims">(y, x)</div><div class="xr-var-dtype">float32</div><div class="xr-var-preview xr-preview">...</div><input id="attrs-306c5dad-e5d4-471c-aa54-2aca53c89ccb" class="xr-var-attrs-in" type="checkbox"><label for="attrs-306c5dad-e5d4-471c-aa54-2aca53c89ccb" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-aee25a02-ef9f-43f2-a0f1-2c3e078c353e" class="xr-var-data-in" type="checkbox"><label for="data-aee25a02-ef9f-43f2-a0f1-2c3e078c353e" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>grid_mapping :</span></dt><dd>spatial_ref</dd></dl></div><div class="xr-var-data"><pre>[3888156 values with dtype=float32]</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span>green</span></div><div class="xr-var-dims">(y, x)</div><div class="xr-var-dtype">float32</div><div class="xr-var-preview xr-preview">...</div><input id="attrs-67473486-88af-49fe-809d-73f35f27c1d8" class="xr-var-attrs-in" type="checkbox"><label for="attrs-67473486-88af-49fe-809d-73f35f27c1d8" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-b86d8834-4668-470c-a50c-72a0e2d3382b" class="xr-var-data-in" type="checkbox"><label for="data-b86d8834-4668-470c-a50c-72a0e2d3382b" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>grid_mapping :</span></dt><dd>spatial_ref</dd></dl></div><div class="xr-var-data"><pre>[3888156 values with dtype=float32]</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span>blue</span></div><div class="xr-var-dims">(y, x)</div><div class="xr-var-dtype">float32</div><div class="xr-var-preview xr-preview">...</div><input id="attrs-449dbbb4-2a34-4024-a9ac-c7b8addd6bf7" class="xr-var-attrs-in" type="checkbox"><label for="attrs-449dbbb4-2a34-4024-a9ac-c7b8addd6bf7" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-fe5033ec-86a3-4615-83b0-55dc2cc81674" class="xr-var-data-in" type="checkbox"><label for="data-fe5033ec-86a3-4615-83b0-55dc2cc81674" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>grid_mapping :</span></dt><dd>spatial_ref</dd></dl></div><div class="xr-var-data"><pre>[3888156 values with dtype=float32]</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span>nir08</span></div><div class="xr-var-dims">(y, x)</div><div class="xr-var-dtype">float32</div><div class="xr-var-preview xr-preview">...</div><input id="attrs-8891ccf2-acee-4af6-a725-490f517447a8" class="xr-var-attrs-in" type="checkbox"><label for="attrs-8891ccf2-acee-4af6-a725-490f517447a8" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-083d2c33-fff6-41cf-975f-f3b66b4989ce" class="xr-var-data-in" type="checkbox"><label for="data-083d2c33-fff6-41cf-975f-f3b66b4989ce" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>grid_mapping :</span></dt><dd>spatial_ref</dd></dl></div><div class="xr-var-data"><pre>[3888156 values with dtype=float32]</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span>swir22</span></div><div class="xr-var-dims">(y, x)</div><div class="xr-var-dtype">float32</div><div class="xr-var-preview xr-preview">...</div><input id="attrs-2655b184-0220-4eb3-ba49-5ab40294dbb4" class="xr-var-attrs-in" type="checkbox"><label for="attrs-2655b184-0220-4eb3-ba49-5ab40294dbb4" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-cf9b20e8-e843-4ee3-a57d-59ae21e68af4" class="xr-var-data-in" type="checkbox"><label for="data-cf9b20e8-e843-4ee3-a57d-59ae21e68af4" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>grid_mapping :</span></dt><dd>spatial_ref</dd></dl></div><div class="xr-var-data"><pre>[3888156 values with dtype=float32]</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span>spatial_ref</span></div><div class="xr-var-dims">()</div><div class="xr-var-dtype">int64</div><div class="xr-var-preview xr-preview">...</div><input id="attrs-348c7b9a-572d-43bf-9ea1-a136e21c476f" class="xr-var-attrs-in" type="checkbox"><label for="attrs-348c7b9a-572d-43bf-9ea1-a136e21c476f" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-693457df-62ef-4246-b1da-be3fda66fc87" class="xr-var-data-in" type="checkbox"><label for="data-693457df-62ef-4246-b1da-be3fda66fc87" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>crs_wkt :</span></dt><dd>PROJCS["WGS 84 / UTM zone 11N",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",-117],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","32611"]]</dd><dt><span>semi_major_axis :</span></dt><dd>6378137.0</dd><dt><span>semi_minor_axis :</span></dt><dd>6356752.314245179</dd><dt><span>inverse_flattening :</span></dt><dd>298.257223563</dd><dt><span>reference_ellipsoid_name :</span></dt><dd>WGS 84</dd><dt><span>longitude_of_prime_meridian :</span></dt><dd>0.0</dd><dt><span>prime_meridian_name :</span></dt><dd>Greenwich</dd><dt><span>geographic_crs_name :</span></dt><dd>WGS 84</dd><dt><span>horizontal_datum_name :</span></dt><dd>World Geodetic System 1984</dd><dt><span>projected_crs_name :</span></dt><dd>WGS 84 / UTM zone 11N</dd><dt><span>grid_mapping_name :</span></dt><dd>transverse_mercator</dd><dt><span>latitude_of_projection_origin :</span></dt><dd>0.0</dd><dt><span>longitude_of_central_meridian :</span></dt><dd>-117.0</dd><dt><span>false_easting :</span></dt><dd>500000.0</dd><dt><span>false_northing :</span></dt><dd>0.0</dd><dt><span>scale_factor_at_central_meridian :</span></dt><dd>0.9996</dd><dt><span>spatial_ref :</span></dt><dd>PROJCS["WGS 84 / UTM zone 11N",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",-117],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","32611"]]</dd><dt><span>GeoTransform :</span></dt><dd>334395.0 30.0 0.0 3799065.0 0.0 -30.0</dd></dl></div><div class="xr-var-data"><pre>[1 values with dtype=int64]</pre></div></li></ul></div></li><li class="xr-section-item"><input id="section-fc40109f-f95b-4abf-b385-3cc99f58cb08" class="xr-section-summary-in" type="checkbox"><label for="section-fc40109f-f95b-4abf-b385-3cc99f58cb08" class="xr-section-summary">Indexes: <span>(2)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><ul class="xr-var-list"><li class="xr-var-item"><div class="xr-index-name"><div>y</div></div><div class="xr-index-preview">PandasIndex</div><div></div><input id="index-41c7ce95-b71c-4295-95fb-291ef8d2c657" class="xr-index-data-in" type="checkbox"><label for="index-41c7ce95-b71c-4295-95fb-291ef8d2c657" title="Show/Hide index repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-index-data"><pre>PandasIndex(Index([3799050.0, 3799020.0, 3798990.0, 3798960.0, 3798930.0, 3798900.0,
+    spatial_ref  int64 8B ...</pre><div class="xr-wrap" style="display:none"><div class="xr-header"><div class="xr-obj-type">xarray.Dataset</div></div><ul class="xr-sections"><li class="xr-section-item"><input id="section-deb26ae1-1816-4276-8007-230237156b7c" class="xr-section-summary-in" type="checkbox" disabled=""><label for="section-deb26ae1-1816-4276-8007-230237156b7c" class="xr-section-summary" title="Expand/collapse section">Dimensions:</label><div class="xr-section-inline-details"><ul class="xr-dim-list"><li><span class="xr-has-index">y</span>: 1418</li><li><span class="xr-has-index">x</span>: 2742</li></ul></div><div class="xr-section-details"></div></li><li class="xr-section-item"><input id="section-947a0cb8-732e-4ad2-8c78-88ddcb9522d0" class="xr-section-summary-in" type="checkbox" checked=""><label for="section-947a0cb8-732e-4ad2-8c78-88ddcb9522d0" class="xr-section-summary">Coordinates: <span>(3)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><ul class="xr-var-list"><li class="xr-var-item"><div class="xr-var-name"><span class="xr-has-index">y</span></div><div class="xr-var-dims">(y)</div><div class="xr-var-dtype">float64</div><div class="xr-var-preview xr-preview">3.799e+06 3.799e+06 ... 3.757e+06</div><input id="attrs-e6cf6921-8503-4c36-84c8-d366d78a6216" class="xr-var-attrs-in" type="checkbox"><label for="attrs-e6cf6921-8503-4c36-84c8-d366d78a6216" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-59ee487d-2fc5-41cf-9c47-8465350d3fe7" class="xr-var-data-in" type="checkbox"><label for="data-59ee487d-2fc5-41cf-9c47-8465350d3fe7" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>units :</span></dt><dd>metre</dd><dt><span>resolution :</span></dt><dd>-30.0</dd><dt><span>crs :</span></dt><dd>EPSG:32611</dd><dt><span>axis :</span></dt><dd>Y</dd><dt><span>long_name :</span></dt><dd>y coordinate of projection</dd><dt><span>standard_name :</span></dt><dd>projection_y_coordinate</dd></dl></div><div class="xr-var-data"><pre>array([3799050., 3799020., 3798990., ..., 3756600., 3756570., 3756540.])</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span class="xr-has-index">x</span></div><div class="xr-var-dims">(x)</div><div class="xr-var-dtype">float64</div><div class="xr-var-preview xr-preview">3.344e+05 3.344e+05 ... 4.166e+05</div><input id="attrs-4c2b0f1b-49ff-456f-83c7-7d378f13cfb3" class="xr-var-attrs-in" type="checkbox"><label for="attrs-4c2b0f1b-49ff-456f-83c7-7d378f13cfb3" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-c301587e-e0dc-4491-a969-b28e829fba11" class="xr-var-data-in" type="checkbox"><label for="data-c301587e-e0dc-4491-a969-b28e829fba11" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>units :</span></dt><dd>metre</dd><dt><span>resolution :</span></dt><dd>30.0</dd><dt><span>crs :</span></dt><dd>EPSG:32611</dd><dt><span>axis :</span></dt><dd>X</dd><dt><span>long_name :</span></dt><dd>x coordinate of projection</dd><dt><span>standard_name :</span></dt><dd>projection_x_coordinate</dd></dl></div><div class="xr-var-data"><pre>array([334410., 334440., 334470., ..., 416580., 416610., 416640.])</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span>time</span></div><div class="xr-var-dims">()</div><div class="xr-var-dtype">datetime64[ns]</div><div class="xr-var-preview xr-preview">...</div><input id="attrs-bb1f9fee-64e3-4474-a25c-a9f422f8f72c" class="xr-var-attrs-in" type="checkbox" disabled=""><label for="attrs-bb1f9fee-64e3-4474-a25c-a9f422f8f72c" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-eb365d1e-102c-4e86-8210-08caf4a156e6" class="xr-var-data-in" type="checkbox"><label for="data-eb365d1e-102c-4e86-8210-08caf4a156e6" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"></dl></div><div class="xr-var-data"><pre>[1 values with dtype=datetime64[ns]]</pre></div></li></ul></div></li><li class="xr-section-item"><input id="section-7376b3cc-bc4c-4009-87dc-f8219393ad60" class="xr-section-summary-in" type="checkbox" checked=""><label for="section-7376b3cc-bc4c-4009-87dc-f8219393ad60" class="xr-section-summary">Data variables: <span>(6)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><ul class="xr-var-list"><li class="xr-var-item"><div class="xr-var-name"><span>red</span></div><div class="xr-var-dims">(y, x)</div><div class="xr-var-dtype">float32</div><div class="xr-var-preview xr-preview">...</div><input id="attrs-195ea159-1e9e-4788-9966-e478a0d1288c" class="xr-var-attrs-in" type="checkbox"><label for="attrs-195ea159-1e9e-4788-9966-e478a0d1288c" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-1d61a8e1-cf33-4a30-a708-d2bb4636a3b1" class="xr-var-data-in" type="checkbox"><label for="data-1d61a8e1-cf33-4a30-a708-d2bb4636a3b1" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>grid_mapping :</span></dt><dd>spatial_ref</dd></dl></div><div class="xr-var-data"><pre>[3888156 values with dtype=float32]</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span>green</span></div><div class="xr-var-dims">(y, x)</div><div class="xr-var-dtype">float32</div><div class="xr-var-preview xr-preview">...</div><input id="attrs-33db3dc8-d73f-4a54-a17f-9a5d0d77d42d" class="xr-var-attrs-in" type="checkbox"><label for="attrs-33db3dc8-d73f-4a54-a17f-9a5d0d77d42d" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-083b3b94-305d-40d8-9750-0a6853d03fa6" class="xr-var-data-in" type="checkbox"><label for="data-083b3b94-305d-40d8-9750-0a6853d03fa6" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>grid_mapping :</span></dt><dd>spatial_ref</dd></dl></div><div class="xr-var-data"><pre>[3888156 values with dtype=float32]</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span>blue</span></div><div class="xr-var-dims">(y, x)</div><div class="xr-var-dtype">float32</div><div class="xr-var-preview xr-preview">...</div><input id="attrs-d8b80f6a-a028-465d-8381-4fd2f8803f2e" class="xr-var-attrs-in" type="checkbox"><label for="attrs-d8b80f6a-a028-465d-8381-4fd2f8803f2e" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-1fefaa0f-9c8a-4a57-b28e-b2b1a02f1120" class="xr-var-data-in" type="checkbox"><label for="data-1fefaa0f-9c8a-4a57-b28e-b2b1a02f1120" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>grid_mapping :</span></dt><dd>spatial_ref</dd></dl></div><div class="xr-var-data"><pre>[3888156 values with dtype=float32]</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span>nir08</span></div><div class="xr-var-dims">(y, x)</div><div class="xr-var-dtype">float32</div><div class="xr-var-preview xr-preview">...</div><input id="attrs-9510d632-176e-40f5-9419-6836ad5a982f" class="xr-var-attrs-in" type="checkbox"><label for="attrs-9510d632-176e-40f5-9419-6836ad5a982f" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-7a351ee0-4309-4653-964b-3142b8f3ee8a" class="xr-var-data-in" type="checkbox"><label for="data-7a351ee0-4309-4653-964b-3142b8f3ee8a" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>grid_mapping :</span></dt><dd>spatial_ref</dd></dl></div><div class="xr-var-data"><pre>[3888156 values with dtype=float32]</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span>swir22</span></div><div class="xr-var-dims">(y, x)</div><div class="xr-var-dtype">float32</div><div class="xr-var-preview xr-preview">...</div><input id="attrs-3de51a15-24e6-46e6-b941-f8e0580a91a4" class="xr-var-attrs-in" type="checkbox"><label for="attrs-3de51a15-24e6-46e6-b941-f8e0580a91a4" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-c2c79b0b-f064-47d6-ab3d-c32ef180fea1" class="xr-var-data-in" type="checkbox"><label for="data-c2c79b0b-f064-47d6-ab3d-c32ef180fea1" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>grid_mapping :</span></dt><dd>spatial_ref</dd></dl></div><div class="xr-var-data"><pre>[3888156 values with dtype=float32]</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span>spatial_ref</span></div><div class="xr-var-dims">()</div><div class="xr-var-dtype">int64</div><div class="xr-var-preview xr-preview">...</div><input id="attrs-beeaa1d9-97df-487e-90a2-4c200862f8c9" class="xr-var-attrs-in" type="checkbox"><label for="attrs-beeaa1d9-97df-487e-90a2-4c200862f8c9" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-e3338ecd-6741-49bb-8486-6722a0a239d6" class="xr-var-data-in" type="checkbox"><label for="data-e3338ecd-6741-49bb-8486-6722a0a239d6" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>crs_wkt :</span></dt><dd>PROJCS["WGS 84 / UTM zone 11N",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",-117],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","32611"]]</dd><dt><span>semi_major_axis :</span></dt><dd>6378137.0</dd><dt><span>semi_minor_axis :</span></dt><dd>6356752.314245179</dd><dt><span>inverse_flattening :</span></dt><dd>298.257223563</dd><dt><span>reference_ellipsoid_name :</span></dt><dd>WGS 84</dd><dt><span>longitude_of_prime_meridian :</span></dt><dd>0.0</dd><dt><span>prime_meridian_name :</span></dt><dd>Greenwich</dd><dt><span>geographic_crs_name :</span></dt><dd>WGS 84</dd><dt><span>horizontal_datum_name :</span></dt><dd>World Geodetic System 1984</dd><dt><span>projected_crs_name :</span></dt><dd>WGS 84 / UTM zone 11N</dd><dt><span>grid_mapping_name :</span></dt><dd>transverse_mercator</dd><dt><span>latitude_of_projection_origin :</span></dt><dd>0.0</dd><dt><span>longitude_of_central_meridian :</span></dt><dd>-117.0</dd><dt><span>false_easting :</span></dt><dd>500000.0</dd><dt><span>false_northing :</span></dt><dd>0.0</dd><dt><span>scale_factor_at_central_meridian :</span></dt><dd>0.9996</dd><dt><span>spatial_ref :</span></dt><dd>PROJCS["WGS 84 / UTM zone 11N",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",-117],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","32611"]]</dd><dt><span>GeoTransform :</span></dt><dd>334395.0 30.0 0.0 3799065.0 0.0 -30.0</dd></dl></div><div class="xr-var-data"><pre>[1 values with dtype=int64]</pre></div></li></ul></div></li><li class="xr-section-item"><input id="section-d8fd21c0-3d92-40ad-889a-904e1efce5d8" class="xr-section-summary-in" type="checkbox"><label for="section-d8fd21c0-3d92-40ad-889a-904e1efce5d8" class="xr-section-summary">Indexes: <span>(2)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><ul class="xr-var-list"><li class="xr-var-item"><div class="xr-index-name"><div>y</div></div><div class="xr-index-preview">PandasIndex</div><div></div><input id="index-dd1376db-379b-43a3-8cae-08f994e89ae7" class="xr-index-data-in" type="checkbox"><label for="index-dd1376db-379b-43a3-8cae-08f994e89ae7" title="Show/Hide index repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-index-data"><pre>PandasIndex(Index([3799050.0, 3799020.0, 3798990.0, 3798960.0, 3798930.0, 3798900.0,
        3798870.0, 3798840.0, 3798810.0, 3798780.0,
        ...
        3756810.0, 3756780.0, 3756750.0, 3756720.0, 3756690.0, 3756660.0,
        3756630.0, 3756600.0, 3756570.0, 3756540.0],
-      dtype='float64', name='y', length=1418))</pre></div></li><li class="xr-var-item"><div class="xr-index-name"><div>x</div></div><div class="xr-index-preview">PandasIndex</div><div></div><input id="index-066ba8cd-2ab6-4403-a9b1-8e0ae383d1e1" class="xr-index-data-in" type="checkbox"><label for="index-066ba8cd-2ab6-4403-a9b1-8e0ae383d1e1" title="Show/Hide index repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-index-data"><pre>PandasIndex(Index([334410.0, 334440.0, 334470.0, 334500.0, 334530.0, 334560.0, 334590.0,
+      dtype='float64', name='y', length=1418))</pre></div></li><li class="xr-var-item"><div class="xr-index-name"><div>x</div></div><div class="xr-index-preview">PandasIndex</div><div></div><input id="index-03d1d0f1-36c2-43ed-b690-ff99a01f1d40" class="xr-index-data-in" type="checkbox"><label for="index-03d1d0f1-36c2-43ed-b690-ff99a01f1d40" title="Show/Hide index repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-index-data"><pre>PandasIndex(Index([334410.0, 334440.0, 334470.0, 334500.0, 334530.0, 334560.0, 334590.0,
        334620.0, 334650.0, 334680.0,
        ...
        416370.0, 416400.0, 416430.0, 416460.0, 416490.0, 416520.0, 416550.0,
        416580.0, 416610.0, 416640.0],
-      dtype='float64', name='x', length=2742))</pre></div></li></ul></div></li><li class="xr-section-item"><input id="section-b1c8fe7e-61fe-4140-b9fc-f0cec70c9b42" class="xr-section-summary-in" type="checkbox" disabled=""><label for="section-b1c8fe7e-61fe-4140-b9fc-f0cec70c9b42" class="xr-section-summary" title="Expand/collapse section">Attributes: <span>(0)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><dl class="xr-attrs"></dl></div></li></ul></div></div>
+      dtype='float64', name='x', length=2742))</pre></div></li></ul></div></li><li class="xr-section-item"><input id="section-3aaa8f74-8388-4f6b-b5fc-ac5f6dfaa0a4" class="xr-section-summary-in" type="checkbox" disabled=""><label for="section-3aaa8f74-8388-4f6b-b5fc-ac5f6dfaa0a4" class="xr-section-summary" title="Expand/collapse section">Attributes: <span>(0)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><dl class="xr-attrs"></dl></div></li></ul></div></div>
 </div>
 </div>
 <section id="exploration-summary-on-landsat-data" class="level3">
@@ -1002,8 +1002,8 @@ Data variables:
 </ul>
 </section>
 <section id="restoring-geospatial-information" class="level3">
-<h3 class="anchored" data-anchor-id="restoring-geospatial-information">Restoring geospatial information</h3>
-<p>Landsat dataset is not a geosptatial object and will not have a CRS as shown in a verification check.</p>
+<h3 class="anchored" data-anchor-id="restoring-geospatial-information">Restoring Geospatial information</h3>
+<p>The Landsat dataset is not a geosptatial object and will not have a CRS as shown in a verification check.</p>
 <div id="landsat-crs" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -1037,7 +1037,7 @@ Data variables:
 <li><p><strong>RuntimeWarning:</strong> “invalid value encountered in cast xx = (xx * 255).astype(np.uint8)” After accounting for <code>NaN</code> resolved the warning since those values were missing and incapable of being converted into integers when mapped, which came from the bands, <code>green</code> and <code>blue</code>.</p></li>
 </ol>
 <p>A <code>for</code> loop was created to find the missing values <code>NaN</code> inside each band, then replaced with 0.</p>
-<div id="30ef0a41" class="cell" data-execution_count="10">
+<div id="425f0315" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Identify NaN values</span></span>
@@ -1051,8 +1051,8 @@ Data variables:
 <span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>landsat <span class="op">=</span> landsat.fillna(<span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The true image created depict LA from satelite view showing the burned areas, shown as reddish-brown.</p>
-<div id="131a83f0" class="cell" data-execution_count="11">
+<p>The true image created depicts LA from satellite view showing the burned areas, shown as reddish-brown.</p>
+<div id="862afa29" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ceate image </span></span>
@@ -1081,8 +1081,8 @@ Data variables:
 </section>
 <section id="false-color" class="level2">
 <h2 class="anchored" data-anchor-id="false-color">False color</h2>
-<p>Both perimeters were re-projected to the landsat data. Now, the perimeters can be included into the satelite map.</p>
-<div id="167e3b55" class="cell" data-execution_count="12">
+<p>Both perimeters were re-projected to the Landsat data. Now, the perimeters can be included into the satellite map.</p>
+<div id="4a50ef01" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproject perimeters to match landsat CRS</span></span>
@@ -1100,12 +1100,12 @@ Data variables:
 <li><code>nir08</code></li>
 <li><code>red</code></li>
 </ul>
-<p>The following were incoporated to create the map:</p>
+<p>The following were incorporated to create the map:</p>
 <ul>
 <li>Use the method <code>.to_dataarray().plot.imshow()</code> to create an RGB image with the data.</li>
 <li>Use a <code>for</code> loop to place the proper names of the perimeters using their geometry and</li>
 </ul>
-<div id="f9f55378" class="cell" data-execution_count="13">
+<div id="75670817" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># False Color Map</span></span>
@@ -1173,7 +1173,7 @@ Data variables:
 <h1>Part 2: Environmental Justice Index and LA Wildfires</h1>
 <section id="exploring-ej-index-and-set-up" class="level2">
 <h2 class="anchored" data-anchor-id="exploring-ej-index-and-set-up">Exploring EJ Index and set-up</h2>
-<p>The EJ Index comes with a dictionary describing the variables with the inital letter corresponding with their measurements:</p>
+<p>The EJ Index comes with a dictionary describing the variables with the initial letter corresponding with their measurements:</p>
 <ul>
 <li>E_: estimates. For example, E_NOINT is the percentage of persons without internet in the census tract.</li>
 <li>EPL_: percentile ranks of those estimates, from 0 to 1.</li>
@@ -1181,7 +1181,7 @@ Data variables:
 <li>RPL_: percentile ranks for domains, modules or the overall score, from 0 to 1.</li>
 </ul>
 <p>The technical documentation for EJI has defined SVM as Social Vulnerability Module, through the dictionary <code>.loc()</code> can be used to select from the <code>MODULE</code> column that will show us the variables plus their description.</p>
-<div id="d77e455b" class="cell" data-execution_count="14">
+<div id="81684766" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>eji_dictionary.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1266,13 +1266,13 @@ Data variables:
 </div>
 </div>
 </div>
-<div id="91b20202" class="cell" data-execution_count="15">
+<div id="cbede9a4" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Selecting column 2024 variable name and removin trailing characters</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Selecting column 2024 variable name and removing trailing characters</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>eji_dictionary[<span class="st">'2024 VARIABLE NAME'</span>] <span class="op">=</span> eji_dictionary[<span class="st">'2024 VARIABLE NAME'</span>].<span class="bu">str</span>.strip()</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Locate and display 8 of the module from the dictionary showing the desciption and domain</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Locate and display 8 of the module from the dictionary</span></span>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>pd.set_option(<span class="st">"display.precision"</span>, <span class="dv">8</span>)</span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>eji_dictionary.loc[eji_dictionary[<span class="st">'MODULE'</span>] <span class="op">==</span> <span class="st">'SVM'</span>, [<span class="st">'2024 VARIABLE NAME'</span>, <span class="st">'2024 VARIABLE DESCRIPTION'</span>, <span class="st">'DOMAIN'</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -1525,7 +1525,7 @@ Data variables:
 </div>
 </div>
 <p>The EJI data can be explored using <code>.head()</code>.</p>
-<div id="269a5257" class="cell" data-execution_count="16">
+<div id="9a7817d8" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Explore census</span></span>
@@ -1691,7 +1691,7 @@ Data variables:
 </div>
 </div>
 <p>There can be a detailed exploration for the dataset’s <code>CRS</code>.</p>
-<div id="a2c79cc2" class="cell" data-execution_count="17">
+<div id="69576582" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the data type of the census dataframe </span></span>
@@ -1724,22 +1724,22 @@ Data variables:
 </section>
 <section id="spatially-join-the-eji-with-perimeter" class="level2">
 <h2 class="anchored" data-anchor-id="spatially-join-the-eji-with-perimeter">Spatially join the EJI with perimeter</h2>
-<p>The goal for this social dimensions analysis is to visualize which communities from Palisades and Eaton were impacted by the fires. Before a map can be generate the CRS from all datasets need to match usin <code>.to_crs()</code>.</p>
-<div id="6b6ea711" class="cell" data-execution_count="18">
+<p>The goal for this social dimensions analysis is to visualize which communities from Palisades and Eaton were impacted by the fires. Before a map can be generated the CRS from all datasets need to match using <code>.to_crs()</code>.</p>
+<div id="373dd55f" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>p_census <span class="op">=</span> census.to_crs(palisades.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Now, the two datasets can be spatially joined using <code>gpd.sjoin</code>.</p>
-<div id="f18ba2db" class="cell" data-execution_count="19">
+<div id="02be6ce6" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>pali_join <span class="op">=</span> gpd.sjoin(p_census, palisades, how<span class="op">=</span><span class="st">'inner'</span>, predicate<span class="op">=</span><span class="st">'intersects'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Repeat for Eaton fire perimeter.</p>
-<div id="985369fd" class="cell" data-execution_count="20">
+<div id="7c850bac" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>eaton_join <span class="op">=</span> gpd.sjoin(p_census, eaton, how<span class="op">=</span><span class="st">'inner'</span>, predicate<span class="op">=</span><span class="st">'intersects'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1749,7 +1749,7 @@ Data variables:
 <section id="clipping-to-fire-perimeters" class="level2">
 <h2 class="anchored" data-anchor-id="clipping-to-fire-perimeters">Clipping to fire perimeters</h2>
 <p>Clip the EJI data using the palisades perimeter to remove anything outside the intersection of the two using <code>geopandas.clip</code>.</p>
-<div id="5871e959" class="cell" data-execution_count="21">
+<div id="7c3cc1e5" class="cell" data-execution_count="21">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clip Palisades</span></span>
@@ -1757,17 +1757,17 @@ Data variables:
 </details>
 </div>
 <p>Repeat for Eaton fire perimeter</p>
-<div id="ae58b7e3" class="cell" data-execution_count="22">
+<div id="f784f16e" class="cell" data-execution_count="22">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clip Eaton </span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>eaton_census <span class="op">=</span> gpd.clip(eaton_join, eaton)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="379de8f8" class="cell" data-execution_count="23">
+<div id="184ee970" class="cell" data-execution_count="23">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ezplore one of the datasets</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Explore one of the datasets</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>eaton_census.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="23">
@@ -1933,7 +1933,7 @@ Data variables:
 <section id="visualize-the-area-of-palisade-and-eaton-with-eji" class="level2">
 <h2 class="anchored" data-anchor-id="visualize-the-area-of-palisade-and-eaton-with-eji">Visualize the area of Palisade and Eaton with EJI</h2>
 <p>Visualize both perimeters:</p>
-<div id="16107ab8" class="cell" data-execution_count="24">
+<div id="10e57edf" class="cell" data-execution_count="24">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Have both perimeters be shown side by side</span></span>
@@ -1977,9 +1977,9 @@ Data variables:
 <li>Use <code>E_AGE65</code>: Estimates of the percent of population aged 65 and older in each census tract were then sorted and assigned a percentile ranking.</li>
 <li>Use <code>E_MINRTY</code></li>
 </ul>
-<p>These three choices will show the affects of the fires in a temporal case: before, during, and after. Those who are affected before the disaster event, during, and conitnue to be impacted even long after.</p>
+<p>These three choices will show the effects of the fires in a temporal case: before, during, and after. Those who are affected before the disaster event, during, and continue to be impacted even long after.</p>
 <p>The first map depicts those in Palisades and Eaton who identified over the age of 65 or older. The Palisades map depicts a larger portion than in Eaton.</p>
-<div id="5eac9cce" class="cell" data-execution_count="26">
+<div id="d905155c" class="cell" data-execution_count="26">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>))</span>
@@ -2042,7 +2042,7 @@ Data variables:
 </div>
 </div>
 <p>Neither Palisades or Eaton have a large depiction of those who identify as facing poverty, though Eaton may have slightly more representation of individuals facing hardship.</p>
-<div id="355e1385" class="cell" data-execution_count="27">
+<div id="fb6bd00f" class="cell" data-execution_count="27">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>))</span>
@@ -2103,8 +2103,8 @@ Data variables:
 </div>
 </div>
 </div>
-<p>Minorities have been indentified to be in the Eaton area, more so than Palisades.</p>
-<div id="2a3fdbfe" class="cell" data-execution_count="28">
+<p>Minorities have been identified to be in the Eaton area, more so than Palisades.</p>
+<div id="89b76fc2" class="cell" data-execution_count="28">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>))</span>
@@ -2168,22 +2168,22 @@ Data variables:
 </div>
 <section id="eji-conclusion" class="level3">
 <h3 class="anchored" data-anchor-id="eji-conclusion">EJI conclusion</h3>
-<p>I chose three EJI variables to examine the city of Palisades and Eaton pertaining to the communities that were affected by the fires. As mentioned, a full story includes those who affected even before the disaster event occured. People over the age of 65 have a higher chance having mobility or health issues that can limit their ability to evacuate even when givin a warning in advance to do so. This increases their chances in remaining in a danger zone while a wildfire is advancing or actively burning in the vicinity. The other variable I chose was those who are considered a minority based on race or ethnic (identify as non-white) as this may impact their chances in receiving aid or rescue after those in more affluent areas with higher percentage of those identified as white. Last, poverty was examined as those who are considered to have an income 200% below federal level may have less resilience or ability to recover and rebuild. During an active wildfire and the aftermath affect communities disproportionately as some may not have equal ability to evacuate, receive support, or can return to pre-disaster status.</p>
+<p>I chose three EJI variables to examine the city of Palisades and Eaton pertaining to the communities that were affected by the fires. As mentioned, a full story includes those who were affected even before the disaster event occurred. People over the age of 65 have a higher chance of having mobility or health issues that can limit their ability to evacuate even when given a warning in advance to do so. This increases their chances of remaining in a danger zone while a wildfire is advancing or actively burning in the vicinity. The other variable I chose was those who are considered a minority based on race or ethnic (identify as non-white) as this may impact their chances in receiving aid or rescue after those in more affluent areas with higher percentage of those identified as white. Last, poverty was examined as those who are considered to have an income 200% below federal level may have less resilience or ability to recover and rebuild. During an active wildfire and the aftermath affect communities disproportionately as some may not have equal ability to evacuate, receive support, or can return to pre-disaster status.</p>
 </section>
 <section id="limitations" class="level3">
 <h3 class="anchored" data-anchor-id="limitations">Limitations</h3>
 <ol type="1">
 <li>The Census was done from 2018 to 2022, which may not be accurate to report communities that were impacted from a fire in 2025. New data would be needed to get an accurate measurement.</li>
-<li>The data is grouped into counties which can be undereporting or having individuals slip under as invisble if those around are at a different level that is more common.</li>
+<li>The data is grouped into counties which can be under-reporting or having individuals slip under as invisible if those around are at a different level that is more common.</li>
 </ol>
 </section>
 </section>
 </section>
 <section id="references" class="level1">
 <h1>References</h1>
-<p>County of Los Angeles. (2025). <em>Palisades and Eaton dissolved fire perimeters</em> [Dataset]. ArcGIS Hub. https://hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c</p>
+<p>County of Los Angeles. (2025). Palisades and Eaton dissolved fire perimeters [Dataset]. ArcGIS Hub. https://hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c</p>
 <p>CDC. (2024, December 3). EJI data download. Place and Health - Geospatial Research, Analysis, and Services Program (GRASP). (https://www.atsdr.cdc.gov/place-health/php/eji/eji-data-download.html)</p>
-<p>NASA. (2025, December 8). <em>Why is that forest red and that cloud blue? How to interpret a false-color satellite image</em>. https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-false-color-satellite-image/</p>
+<p>NASA. (2025, December 8). Why is that forest red and that cloud blue? How to interpret a false-color satellite image. https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-false-color-satellite-image/</p>
 <p>U.S. Geological Survey. (2025). Landsat Collection 2 Level-2 [Dataset]. Microsoft Planetary Computer. https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2</p>
 
 
