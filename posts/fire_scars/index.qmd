@@ -22,25 +22,25 @@ editor_options:
 
 This project is divided into two sections:
 
-1. A true and false color image of the Palisades and Eaton fire from January 2025.
-2. A social dimensions analysis mapping vulnerable communities affected by the fires using the Environmental Justice Index.
+1.  A true and false color image of the Palisades and Eaton fire from January 2025.
+2.  A social dimensions analysis mapping vulnerable communities affected by the fires using the Environmental Justice Index.
 
 Additional information can be found at my [GitHub repository](https://github.com/moniqueallyson/eds220-hwk4.git).
 
 # Part 1: Visualizing true and false color image of Palisades and Eaton Fire
 
 ## About
+
 ### Purpose
 
 This analysis explores the environmental impact caused by the fires in Palisades and Eaton that occurred on January 7, 2025 in Los Angeles County (LA). A false color image is created using the fire perimeters dataset and remote sensing techniques to depict the affected areas in contrast to those left untouched by the fires. The true color image shows the LA area, but it is hard to recognize the fire scars which is why assigning infrared to visible light in order to create a false color image highlights healthy vegetation, burn severity, and extent of fire scars. This can then help researchers plan restoration strategies and identify high-risk areas for future planning and reduce the environmental, economic, and personal damages cities face in the aftermath. Though communities are impacted disproportionately with some incapable of evacuating, recovering, and even rebuilding. The Environmental Justice Index will be used to measure the impacts of the fire on those who face socially vulnerable and less resilient.
 
 ### Highlights
 
-- Retreived CRS using the correct column, `spatial_ref.crs_wkt`.
+- Retrieved CRS using the correct column, `spatial_ref.crs_wkt`.
 - Filling in `NaN` values with 0 for bands using RGB (visible light).
 - Short-wave infrared, near-infrared, and red for a false color image of fire.
 - Using `EJI` to cross-reference environmental burdens from the fires.
-
 
 ### Data
 
@@ -65,14 +65,13 @@ import matplotlib.pyplot as plt
 import contextily as ctx
 ```
 
-
 The three major datasets for this analysis:
 
 **Landsat 8 satellite:**
 
 The first data set, collected by Landsat 8 satellite, is used for its collection of bands (red, green, blue, near-infrared and short-wave infrared), which is from the Landsat Collection 2 Level-2 atmospherically corrected surface reflectance data.
 
--  The data can be retrieved from [Microsoft Planetary Computer data catalog](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2).
+- The data can be retrieved from [Microsoft Planetary Computer data catalog](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2).
 - For this project the data was given by the instructor and clipped to the surrounding areas for the fire perimeters of both Palisades and Eaton.
 - The landsat data is filed under the date it was acquired, February 23, 2025.
 
@@ -85,7 +84,7 @@ The second dataset includes both the fire perimeters for Palisades and Eaton.
 
 **Environmental Justice Index:**
 
-The 2024 Environmental Justice Index produced by the Centers of Disease Control and PRevention (CDC) and Agency for Toxic Substances and Disease Registry (ASTDR). It is a place-based tool that  measures the impacts of environmental burden focusing on human health and equity. 
+The 2024 Environmental Justice Index produced by the Centers of Disease Control and Prevention (CDC) and Agency for Toxic Substances and Disease Registry (ASTDR). It is a place-based tool that measures the impacts of environmental burden focusing on human health and equity.
 
 - It can be retrieved here on the [CDC website](https://www.atsdr.cdc.gov/place-health/php/eji/index.html)
 - The EJ Index has three core modules: Social vulnerability, Environmental burden, and Health vulnerability.
@@ -129,6 +128,7 @@ Readings for color images and Landsat imagery:
 - [Common Landsat Band Combinations](https://www.usgs.gov/media/images/common-landsat-band-combinations)
 
 # Method
+
 ## Explore fire perimeter data
 
 After the data is imported, an exploration can be conducted using a few methods:
@@ -143,6 +143,7 @@ The data was explored using `.head()` as this gives shape, the column with their
 # Display row for df
 eaton.head()
 ```
+
 ```{python}
 # Display row for df
 palisades.head()
@@ -177,7 +178,7 @@ plt.show()
 - CRS for both Palisades and Eaton is EPSG:4269.
 - Both are geographic.
 - Both will need to be reprojected in order to match the CRS of Landsat.
-- Columns include location and geomerty, discovered using `.head()`.
+- Columns include location and geometry, discovered using `.head()`.
 
 ```{python}
 #| output: false
@@ -203,11 +204,12 @@ landsat
 ```
 
 ### Exploration summary on Landsat data
-The following five spectral bands are grouped: 
 
-1. Visible light: `red`, `green`, and `blue`. 
-2. Near-infrared, `nir08`, discerns land-water boundaries that are not obvious in visible light and shows vegetation health due to the strong reflection which is the key point here. 
-3. Short-wave infrared, `swir22`, helps scientists estimate water presence in plants and soil which is helpful for mapping fire damage as more water means darker images.
+The following five spectral bands are grouped:
+
+1.  Visible light: `red`, `green`, and `blue`.
+2.  Near-infrared, `nir08`, discerns land-water boundaries that are not obvious in visible light and shows vegetation health due to the strong reflection which is the key point here.
+3.  Short-wave infrared, `swir22`, helps scientists estimate water presence in plants and soil which is helpful for mapping fire damage as more water means darker images.
 
 Other key aspects:
 
@@ -216,9 +218,9 @@ Other key aspects:
 - The coordinates show y, x, (in meters).
 - Temporal extent is February 23, 2025, two weeks after both fires.
 
-### Restoring geospatial information
+### Restoring Geospatial information
 
-Landsat dataset is not a geosptatial object and will not have a CRS as shown in a verification check.
+The Landsat dataset is not a geosptatial object and will not have a CRS as shown in a verification check.
 
 ```{python}
 #| label: landsat crs
@@ -251,6 +253,7 @@ Two warnings had to be addressed for a correct True Image:
 2.  **RuntimeWarning:** "invalid value encountered in cast xx = (xx \* 255).astype(np.uint8)" After accounting for `NaN` resolved the warning since those values were missing and incapable of being converted into integers when mapped, which came from the bands, `green` and `blue`.
 
 A `for` loop was created to find the missing values `NaN` inside each band, then replaced with 0.
+
 ```{python}
 #| output: false
 # Identify NaN values
@@ -264,7 +267,8 @@ for band in bands:
 landsat = landsat.fillna(0)
 ```
 
-The true image created depict LA from satelite view showing the burned areas, shown as reddish-brown.
+The true image created depicts LA from satellite view showing the burned areas, shown as reddish-brown.
+
 ```{python}
 # Ceate image 
 fig, ax = plt.subplots(figsize=(8, 6))
@@ -284,7 +288,7 @@ plt.show()
 
 ## False color
 
-Both perimeters were re-projected to the landsat data. Now, the perimeters can be included into the satelite map.
+Both perimeters were re-projected to the Landsat data. Now, the perimeters can be included into the satellite map.
 
 ```{python}
 #| warning: false
@@ -297,17 +301,16 @@ assert eaton.crs == landsat.rio.crs
 assert palisades.crs == landsat.rio.crs
 ```
 
-
 For this false color image, the spectral bands used are the following in the exact order:
 
 - `swir22`
 - `nir08`
 - `red`
 
-The following were incoporated to create the map:
+The following were incorporated to create the map:
 
 - Use the method `.to_dataarray().plot.imshow()` to create an RGB image with the data.
-- Use a `for` loop to place the proper names of the perimeters using their geometry and 
+- Use a `for` loop to place the proper names of the perimeters using their geometry and
 
 ```{python}
 # False Color Map
@@ -362,17 +365,16 @@ plt.tight_layout()
 plt.show()
 ```
 
-
 # Part 2: Environmental Justice Index and LA Wildfires
 
 ## Exploring EJ Index and set-up
 
-The EJ Index comes with a dictionary describing the variables with the inital letter corresponding with their measurements:
+The EJ Index comes with a dictionary describing the variables with the initial letter corresponding with their measurements:
 
-- E_: estimates. For example, E_NOINT is the percentage of persons without internet in the census tract.
-- EPL_: percentile ranks of those estimates, from 0 to 1.
-- SPL_: summed ranks for domains, modules or the overall score.
-- RPL_: percentile ranks for domains, modules or the overall score, from 0 to 1.
+- E\_: estimates. For example, E_NOINT is the percentage of persons without internet in the census tract.
+- EPL\_: percentile ranks of those estimates, from 0 to 1.
+- SPL\_: summed ranks for domains, modules or the overall score.
+- RPL\_: percentile ranks for domains, modules or the overall score, from 0 to 1.
 
 The technical documentation for EJI has defined SVM as Social Vulnerability Module, through the dictionary `.loc()` can be used to select from the `MODULE` column that will show us the variables plus their description.
 
@@ -381,10 +383,10 @@ eji_dictionary.head()
 ```
 
 ```{python}
-# Selecting column 2024 variable name and removin trailing characters
+# Selecting column 2024 variable name and removing trailing characters
 eji_dictionary['2024 VARIABLE NAME'] = eji_dictionary['2024 VARIABLE NAME'].str.strip()
 
-# Locate and display 8 of the module from the dictionary showing the desciption and domain
+# Locate and display 8 of the module from the dictionary
 pd.set_option("display.precision", 8)
 eji_dictionary.loc[eji_dictionary['MODULE'] == 'SVM', ['2024 VARIABLE NAME', '2024 VARIABLE DESCRIPTION', 'DOMAIN']]
 ```
@@ -395,7 +397,9 @@ The EJI data can be explored using `.head()`.
 # Explore census
 census.head()
 ```
+
 There can be a detailed exploration for the dataset's `CRS`.
+
 ```{python}
 #| output: false
 # Check the data type of the census dataframe 
@@ -416,17 +420,17 @@ print('Is projected?: ', census.crs.is_projected)
 
 ### Summary of EJI data
 
-The EJI  details are the following:
+The EJI details are the following:
 
- - The EJI is a `GeoDataFame` and `GeoSeries`.
- - Has a shape of 5 x 174 columns.
- - It is not Geographic, it is Projected.
- - Datum:  North American Datum 1983
- - CRS: ESRI:102003.
+- The EJI is a `GeoDataFame` and `GeoSeries`.
+- Has a shape of 5 x 174 columns.
+- It is not Geographic, it is Projected.
+- Datum: North American Datum 1983
+- CRS: ESRI:102003.
 
 ## Spatially join the EJI with perimeter
 
-The goal for this social dimensions analysis is to visualize which communities from Palisades and Eaton were impacted by the fires. Before a map can be generate the CRS from all datasets need to match usin `.to_crs()`.
+The goal for this social dimensions analysis is to visualize which communities from Palisades and Eaton were impacted by the fires. Before a map can be generated the CRS from all datasets need to match using `.to_crs()`.
 
 ```{python}
 p_census = census.to_crs(palisades.crs)
@@ -439,6 +443,7 @@ pali_join = gpd.sjoin(p_census, palisades, how='inner', predicate='intersects')
 ```
 
 Repeat for Eaton fire perimeter.
+
 ```{python}
 eaton_join = gpd.sjoin(p_census, eaton, how='inner', predicate='intersects')
 ```
@@ -453,17 +458,19 @@ palisades_census = gpd.clip(pali_join, palisades)
 ```
 
 Repeat for Eaton fire perimeter
+
 ```{python}
 # Clip Eaton 
 eaton_census = gpd.clip(eaton_join, eaton)
 ```
 
 ```{python}
-# Ezplore one of the datasets
+# Explore one of the datasets
 eaton_census.head()
 ```
 
 ## Visualize the area of Palisade and Eaton with EJI
+
 Visualize both perimeters:
 
 ```{python}
@@ -491,6 +498,7 @@ plt.show()
 ```
 
 The following code is a preliminary check for both fire perimeters intersecting with the EJI and the column `TRACTCE` returning a colored map coordinating with every county code.
+
 ```{python}
 #| include: false
 # Have both perimeters be shown side by side
@@ -518,11 +526,10 @@ Examine the effects of the fires' impact on communities who face poverty, define
 Three eji_variables to be mapped are:
 
 - Use `E_POV200`: Percentage of persons with income below 200% of federal poverty level
-- Use `E_AGE65`: Estimates of the percent of population aged 65 and older in each census tract were
-then sorted and assigned a percentile ranking.
+- Use `E_AGE65`: Estimates of the percent of population aged 65 and older in each census tract were then sorted and assigned a percentile ranking.
 - Use `E_MINRTY`
 
-These three choices will show the affects of the fires in a temporal case: before, during, and after. Those who are affected before the disaster event, during, and conitnue to be impacted even long after.
+These three choices will show the effects of the fires in a temporal case: before, during, and after. Those who are affected before the disaster event, during, and continue to be impacted even long after.
 
 The first map depicts those in Palisades and Eaton who identified over the age of 65 or older. The Palisades map depicts a larger portion than in Eaton.
 
@@ -635,7 +642,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-Minorities have been indentified to be in the Eaton area, more so than Palisades.
+Minorities have been identified to be in the Eaton area, more so than Palisades.
 
 ```{python}
 #| warning: false
@@ -693,20 +700,19 @@ plt.show()
 
 ### EJI conclusion
 
-I chose three EJI variables to examine the city of Palisades and Eaton pertaining to the communities that were affected by the fires. As mentioned, a full story includes those who affected even before the disaster event occured. People over the age of 65 have a higher chance having mobility or health issues that can limit their ability to evacuate even when givin a warning in advance to do so. This increases their chances in remaining in a danger zone while a wildfire is advancing or actively burning in the vicinity. The other variable I chose was those who are considered a minority based on race or ethnic (identify as non-white) as this may impact their chances in receiving aid or rescue after those in more affluent areas with higher percentage of those identified as white. Last, poverty was examined as those who are considered to have an income 200% below federal level may have less resilience or ability to recover and rebuild. During an active wildfire and the aftermath affect communities disproportionately as some may not have equal ability to evacuate, receive support, or can return to pre-disaster status.
+I chose three EJI variables to examine the city of Palisades and Eaton pertaining to the communities that were affected by the fires. As mentioned, a full story includes those who were affected even before the disaster event occurred. People over the age of 65 have a higher chance of having mobility or health issues that can limit their ability to evacuate even when given a warning in advance to do so. This increases their chances of remaining in a danger zone while a wildfire is advancing or actively burning in the vicinity. The other variable I chose was those who are considered a minority based on race or ethnic (identify as non-white) as this may impact their chances in receiving aid or rescue after those in more affluent areas with higher percentage of those identified as white. Last, poverty was examined as those who are considered to have an income 200% below federal level may have less resilience or ability to recover and rebuild. During an active wildfire and the aftermath affect communities disproportionately as some may not have equal ability to evacuate, receive support, or can return to pre-disaster status.
 
 ### Limitations
 
-1. The Census was done from 2018 to 2022, which may not be accurate to report communities that were impacted from a fire in 2025. New data would be needed to get an accurate measurement.
-2. The data is grouped into counties which can be undereporting or having individuals slip under as invisble if those around are at a different level that is more common.
+1.  The Census was done from 2018 to 2022, which may not be accurate to report communities that were impacted from a fire in 2025. New data would be needed to get an accurate measurement.
+2.  The data is grouped into counties which can be under-reporting or having individuals slip under as invisible if those around are at a different level that is more common.
 
 # References
 
-County of Los Angeles. (2025). *Palisades and Eaton dissolved fire perimeters* \[Dataset\]. ArcGIS Hub. https://hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c
+County of Los Angeles. (2025). Palisades and Eaton dissolved fire perimeters \[Dataset\]. ArcGIS Hub. https://hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c
 
 CDC. (2024, December 3). EJI data download. Place and Health - Geospatial Research, Analysis, and Services Program (GRASP). (https://www.atsdr.cdc.gov/place-health/php/eji/eji-data-download.html)
 
-NASA. (2025, December 8). *Why is that forest red and that cloud blue? How to interpret a false-color satellite image*. https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-false-color-satellite-image/
+NASA. (2025, December 8). Why is that forest red and that cloud blue? How to interpret a false-color satellite image. https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-false-color-satellite-image/
 
 U.S. Geological Survey. (2025). Landsat Collection 2 Level-2 \[Dataset\]. Microsoft Planetary Computer. https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2
-
