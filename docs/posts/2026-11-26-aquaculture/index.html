@@ -230,10 +230,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#load-and-inspect-data" id="toc-load-and-inspect-data" class="nav-link" data-scroll-target="#load-and-inspect-data">Load and inspect data</a></li>
   </ul></li>
-  <li><a href="#suitable-location-workflow" id="toc-suitable-location-workflow" class="nav-link" data-scroll-target="#suitable-location-workflow">Suitable location workflow</a>
+  <li><a href="#workflow-finding-a-suitable-location" id="toc-workflow-finding-a-suitable-location" class="nav-link" data-scroll-target="#workflow-finding-a-suitable-location">Workflow: Finding a suitable location</a>
   <ul class="collapse">
   <li><a href="#step-1.-reclassifying-based-on-conditions" id="toc-step-1.-reclassifying-based-on-conditions" class="nav-link" data-scroll-target="#step-1.-reclassifying-based-on-conditions">Step 1. Reclassifying based on conditions</a></li>
-  <li><a href="#step-2.-combine-with-map-algebra" id="toc-step-2.-combine-with-map-algebra" class="nav-link" data-scroll-target="#step-2.-combine-with-map-algebra">Step 2. Combine with map algebra</a></li>
+  <li><a href="#step-2.-identify-overlapping-suitable-conditions" id="toc-step-2.-identify-overlapping-suitable-conditions" class="nav-link" data-scroll-target="#step-2.-identify-overlapping-suitable-conditions">Step 2. Identify overlapping suitable conditions</a></li>
   <li><a href="#step-3.-rasterize-eez-regions" id="toc-step-3.-rasterize-eez-regions" class="nav-link" data-scroll-target="#step-3.-rasterize-eez-regions">Step 3. Rasterize EEZ regions</a></li>
   <li><a href="#step-4.-calculate-the-suitable-areas-within-each-eez-region" id="toc-step-4.-calculate-the-suitable-areas-within-each-eez-region" class="nav-link" data-scroll-target="#step-4.-calculate-the-suitable-areas-within-each-eez-region">Step 4. Calculate the suitable areas within each EEZ region</a></li>
   <li><a href="#step-5.-join-results-to-eez-regions-and-map-suitable-location" id="toc-step-5.-join-results-to-eez-regions-and-map-suitable-location" class="nav-link" data-scroll-target="#step-5.-join-results-to-eez-regions-and-map-suitable-location">Step 5. Join results to EEZ regions and map suitable location</a></li>
@@ -265,16 +265,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>Background</h1>
 <section id="what-is-the-future-of-food-security" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-the-future-of-food-security">What is the Future of Food Security?</h2>
-<p>Marine aquaculture has the potential to be a more sustainable option to create future food security than the alternative land-based approach as the rising human population is estimated to reach 10 billion by 2050 (Gentry et al, 2017). Traditional farming is highly resource intensive. Beef production uses 61.1kg of grain and 28 kg for pork production, while 1 kg of finfish would use less than 13.5 kg of grain (Hall et al.&nbsp;2011). Despite the promising solution, there is very little known about the areas on where species can thrive and aquacultures can succeed. Gentry et al.&nbsp;calculated the growth performance index and spatially assessed the location for general growing potential for suitable fish and bivalves (2017).</p>
+<p>Marine aquaculture could be a more sustainable option for future food security than land-based alternatives, as the human population is estimated to reach 10 billion by 2050 (Gentry et al., 2017). Traditional farming is highly resource-intensive. Beef production uses 61.1 kg of grain and pork production uses 28 kg, while 1 kg of finfish uses less than 13.5 kg of grain (Hall et al.&nbsp;2011). Despite the promising solution, there is very little known about the areas where species can thrive, and where aquaculture can succeed. Gentry et al.&nbsp;calculated the growth performance index and spatially assessed the location for general growing potential for suitable fish and bivalves (2017).</p>
 </section>
 <section id="why-the-ocean" class="level2">
 <h2 class="anchored" data-anchor-id="why-the-ocean">Why the Ocean?</h2>
-<p>The Earth’s living space is represented by 99% of water by volume and the ocean contains 97%. For this reason, the United Nations has implemented a Sustainable Development Goal 14 (Life Below Water) to include ocean conservation and encourage marine resources to be utilized efficiently (2022). This also ties into other United Nations’ Sustainable Development Goals 1 (No poverty) and 2 (Zero hunger). Marine aquaculture seeks to meet the protein demands with the ocean representing an opportunity for food production with its potential being regarded as mostly untapped in terms of a farming source(Gentry et al.&nbsp;2017).</p>
+<p>The Earth’s living space is represented by 99% of water by volume and the ocean contains 97%. For this reason, the United Nations has implemented Sustainable Development Goal 14 (Life Below Water) to include ocean conservation and utilize marine resources efficiently (2022). This also ties into other United Nations’ Sustainable Development Goals 1 (No Poverty) and 2 (Zero Hunger). Marine aquaculture seeks to meet protein demands, with the ocean representing an opportunity for food production, with its potential being regarded as a mostly untapped farming source(Gentry et al.&nbsp;2017).</p>
 </section>
 </section>
 <section id="research-question" class="level1">
 <h1>Research Question</h1>
-<p>This analysis determines the suitable locations along the west coast for several oyster species and blue mussel using Exclusive Economic Zones(EEZ). EEZ is an area that extends roughly 230 miles beyond a nation’s territorial sea which is a boundary on where costal nations have jurisdiction over all resources, living and non-living (NOAA, 2020).</p>
+<p>This analysis determines the suitable locations along the West Coast for several oyster species and blue mussel using Exclusive Economic Zones(EEZ). EEZ is an area that extends roughly 230 miles beyond a nation’s territorial sea, which is a boundary on where coastal nations have jurisdiction over all resources, living and non-living (NOAA, 2020).</p>
 <p><strong>Where on the West Coast could oysters develop in aquaculture?</strong></p>
 <p><strong>Where on the West Coast could blue mussels develop in aquaculture?</strong></p>
 <p>Suitable growing conditions are dependent on sea surface temperature and ocean depth for species’ optimal growth.</p>
@@ -299,10 +299,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>Blue mussels, <em>Mytilus edulis</em>, are eurythermal and well adapted to temperatures of 5–20 °C, with an upper thermal tolerance limit of about 29 °C for adults (Matoo et al.&nbsp;2021). The depth for blue mussels was found on the website <a href="https://www.sealifebase.ca/search.php">SeaLifeBase</a> and the oyster’s information was given by the instructor.</p>
+<p>Blue mussels, <em>Mytilus edulis</em>, are eurythermal and well adapted to temperatures of 5–20 °C, with an upper thermal tolerance limit of about 29 °C for adults (Matoo et al.&nbsp;2021). The depth for blue mussels was found on the website <a href="https://www.sealifebase.ca/search.php">SeaLifeBase</a>, and the oyster’s information was given by the instructor.</p>
 <section id="set-up" class="level2">
 <h2 class="anchored" data-anchor-id="set-up">Set-up</h2>
-<p>The geospatial analysis ues a few packages to create a function for mapping out the suitable locations throughout the West Coast region, which uses the following:</p>
+<p>The geospatial analysis uses a few packages to create a function for mapping out the suitable locations throughout the West Coast region, which uses the following:</p>
 <ul>
 <li><code>tidyverse</code>: R package for syntax and data structures</li>
 <li><code>sf</code>: Simple features represents all types of common vector geometry</li>
@@ -338,11 +338,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td>Bathymetry (depth)</td>
 <td>Charecterize the depth of the ocean</td>
-<td><a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area">General Bathymetric Chart of the ceans</a></td>
+<td><a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area">General Bathymetric Chart of the Oceans</a></td>
 </tr>
 <tr class="even">
 <td>Exclusive Exonomic Zones (West Coast Region)</td>
-<td>Martitime boundaries use for the creation of species distribtion lists per country</td>
+<td>Martitime boundaries use for the creation of species distribution lists per country</td>
 <td><a href="https://www.marineregions.org/eez.php">Marine Regions</a></td>
 </tr>
 <tr class="odd">
@@ -354,7 +354,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <section id="load-and-inspect-data" class="level3">
 <h3 class="anchored" data-anchor-id="load-and-inspect-data">Load and inspect data</h3>
-<p>The sea surface temperature (SST) came from NOAA in multiple data files from 2008 to 2012. The data files were individually loaded then stacked to create a single raster file. The other two files were simply read accourdingly.</p>
+<p>The sea surface temperature (SST) came from NOAA in multiple data files from 2008 to 2012. The data files were individually loaded, then stacked to create a single raster file. The other two files were simply read accordingly.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -377,7 +377,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>eez_data <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="fu">here</span>(<span class="st">"posts"</span>, <span class="st">"2026-11-26-aquaculture"</span>, <span class="st">"data"</span>, <span class="st">"wc_regions_clean.shp"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The average sea surface temperature over the 5 year period was calculated and converted from Kelvin to Celsius.</p>
+<p>The average sea surface temperature was calculated from the five year period using <code>mean()</code>, then it was converted from Kelvin by subtracting 273.15 to Celsius.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -385,14 +385,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sst_mean_c <span class="ot">&lt;-</span> <span class="fu">mean</span>(sst, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">-</span> <span class="fl">273.15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Depth and SST had different extents, resolutions, and origins, which were redefined using <code>resample()</code> and <code>crop()</code> for proper alignment.</p>
-<p>Two different CRS between the three datasets:</p>
+<section id="the-three-datasets-did-not-share-the-same-coordinate-reference-system-crs" class="level4">
+<h4 class="anchored" data-anchor-id="the-three-datasets-did-not-share-the-same-coordinate-reference-system-crs">The three datasets did not share the same coordinate reference system (CRS):</h4>
 <ul>
 <li><code>depth</code>: EPSG 4326</li>
 <li><code>sst</code>: EPSG 9122</li>
 <li><code>eez_data</code>: EPSG 9122</li>
 </ul>
-<p>Since there were two datasets with the same CRS, the choice to change <code>depth</code> to match the others was decided.</p>
+<p>Since <code>sst</code> and <code>eez_data</code> have the same CRS, I decided to reproject <code>depth</code> for consistency.</p>
+<p>There were inconsistency for extent, resolutions, and origin, so I used <code>crop()</code>to trim to <code>sst</code>’s extent and <code>resample()</code> for the resolution and origin, which will allow for proper alignment.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -413,17 +414,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 </section>
-<section id="suitable-location-workflow" class="level2">
-<h2 class="anchored" data-anchor-id="suitable-location-workflow">Suitable location workflow</h2>
-<p>The following five steps are to build a function that will be used later to find suitable locations for marine species based on their sst and depth requirements.</p>
+</section>
+<section id="workflow-finding-a-suitable-location" class="level2">
+<h2 class="anchored" data-anchor-id="workflow-finding-a-suitable-location">Workflow: Finding a suitable location</h2>
+<p>The following five steps were done to build a function that can find suitable aquaculture locations for marine species by inputting their required sea surface temperature and depth.</p>
 <section id="step-1.-reclassifying-based-on-conditions" class="level3">
 <h3 class="anchored" data-anchor-id="step-1.-reclassifying-based-on-conditions">Step 1. Reclassifying based on conditions</h3>
-<p>Both sst and depth were reclassified into 0’s and 1’s coinciding suitability of locations by creating a reclassification matrix.</p>
+<p>Pertaining to the datasets, sst and depth were reclassified into 0s and 1s coinciding suitability of locations by creating a reclassification matrix.</p>
 <p>Rows in the matrix are as following:</p>
 <ul>
-<li>outside the lower range receive 0</li>
-<li>suitable condition within range receives 1</li>
-<li>outside the higher range recieve 0</li>
+<li>Outside the lower range receive 0</li>
+<li>Suitable condition within range receives 1</li>
+<li>Outside the higher range receive 0</li>
 </ul>
 <div class="cell">
 <details class="code-fold">
@@ -463,23 +465,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>zone_depth <span class="ot">&lt;-</span> <span class="fu">classify</span>(resampled_depth, <span class="at">rcl =</span> rcl_depth)</span>
 <span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine to adhere to satisfy both sst and depth for suitable zones</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine suitable zones</span></span>
 <span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>depth_sst_zones <span class="ot">&lt;-</span> <span class="fu">c</span>(zone_sst, zone_depth)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="step-2.-combine-with-map-algebra" class="level3">
-<h3 class="anchored" data-anchor-id="step-2.-combine-with-map-algebra">Step 2. Combine with map algebra</h3>
-<p>After reclassification, a function for map alegbra using <code>lapp()</code> to layers as arguments.</p>
+<section id="step-2.-identify-overlapping-suitable-conditions" class="level3">
+<h3 class="anchored" data-anchor-id="step-2.-identify-overlapping-suitable-conditions">Step 2. Identify overlapping suitable conditions</h3>
+<p>After I reclassified sst and depth, I combined the two layers with map algebra to find locations that meet both conditions. I used <code>lapp()</code> as it can combine layers as separate positional arguments, which will have cells with the value of 1 be considered suitable after multiplied to each other.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>zone_fun <span class="ot">&lt;-</span> <span class="cf">function</span>(sst, depth){</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  sst <span class="sc">*</span> depth</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Find suitable zones for oysters adhering to both conditions</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>suitable_zones <span class="ot">&lt;-</span> <span class="fu">lapp</span>(depth_sst_zones,</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a> <span class="at">fun =</span> zone_fun)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>zone_fun <span class="ot">&lt;-</span> <span class="cf">function</span>(sst, depth){</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  sst <span class="sc">*</span> depth</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Find suitable zones for oysters adhering to both conditions</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>suitable_zones <span class="ot">&lt;-</span> <span class="fu">lapp</span>(depth_sst_zones,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a> <span class="at">fun =</span> zone_fun)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -518,7 +521,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="step-4.-calculate-the-suitable-areas-within-each-eez-region" class="level3">
 <h3 class="anchored" data-anchor-id="step-4.-calculate-the-suitable-areas-within-each-eez-region">Step 4. Calculate the suitable areas within each EEZ region</h3>
-<p>Before moving onto any other spatial operations, <code>cellSize()</code> was used to compute the true area (km^2) of each cell to determine the suitable locations within EEZ.</p>
+<p>Before moving onto any other spatial operations, I used <code>cellSize()</code> to compute the true area (km^2) of each cell to determine the specific locations within EEZ.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -526,7 +529,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>cell_size <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(suitable_zones, <span class="at">unit =</span> <span class="st">"km"</span>, <span class="at">mask =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Then set values to 0 that are outside the boundary and use only cells with value 1 to determing the suitable locations using <code>mask()</code>.</p>
+<p>Then set values to 0 that are outside the boundary and use only cells with value 1 to determining the suitable locations using <code>mask()</code>.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
