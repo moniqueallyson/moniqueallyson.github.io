@@ -34,9 +34,9 @@ The Earth’s living space is represented by 99% of water by volume and the ocea
 
 This analysis determines the suitable locations along the West Coast for several oyster species and blue mussel using Exclusive Economic Zones(EEZ). EEZ is an area that extends roughly 230 miles beyond a nation's territorial sea, which is a boundary on where coastal nations have jurisdiction over all resources, living and non-living (NOAA, 2020).
 
-**Where on the West Coast could oysters develop in aquaculture?**
+- **Where on the West Coast could oysters develop in aquaculture?**
 
-**Where on the West Coast could blue mussels develop in aquaculture?**
+- **Where on the West Coast could blue mussels develop in aquaculture?**
 
 Suitable growing conditions are dependent on sea surface temperature and ocean depth for species' optimal growth.
 
@@ -49,7 +49,7 @@ Blue mussels, *Mytilus edulis*, are eurythermal and well adapted to temperatures
 
 ## Set-up
 
-The geospatial analysis uses a few packages to create a function for mapping out the suitable locations throughout the West Coast region, which uses the following:
+Throughout this geospatial analysis, I used the following packages:
 
 - `tidyverse`: R package for syntax and data structures
 - `sf`: Simple features represents all types of common vector geometry
@@ -74,17 +74,17 @@ library(kableExtra) # tables
 
 ## Data
 
-The table represents the datasets that are used throughout this analysis in order to discover the locations for potential aquaculture in the West Coast region.
+The datasets that I used throughout this analysis are shown below:
 
 | Dataset | Description | Source |
 |------------------------|------------------------|------------------------|
-| Bathymetry (depth) | Charecterize the depth of the ocean | [General Bathymetric Chart of the Oceans](https://www.gebco.net/data-products/gridded-bathymetry-data#area) |
-| Exclusive Exonomic Zones (West Coast Region) | Martitime boundaries use for the creation of species distribution lists per country | [Marine Regions](https://www.marineregions.org/eez.php) |
+| Bathymetry (depth) | Characterizes the depth of the ocean | [General Bathymetric Chart of the Oceans](https://www.gebco.net/data-products/gridded-bathymetry-data#area) |
+| Exclusive Economic Zones (West Coast Region) | Martitime boundaries use for the creation of species distribution lists per country | [Marine Regions](https://www.marineregions.org/eez.php) |
 | Average Annual Sea Surface Temperature | from the years 2008 to 2012 within the region | [NOAA](https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php) |
 
 ### Load and inspect data
 
-The sea surface temperature (SST) came from NOAA in multiple data files from 2008 to 2012. The data files were individually loaded, then stacked to create a single raster file. The other two files were simply read accordingly.
+I obtained the sea surface temperature (SST) from NOAA in multiple data files from 2008 to 2012. I read each individually, then stacked them to create a single raster file. The other two files were simply read in accordingly.
 
 ```{r}
 #| label: Load data
@@ -111,7 +111,7 @@ depth <- rast(here("posts", "2026-11-26-aquaculture", "data", "depth.tif"))
 eez_data <- sf::st_read(here("posts", "2026-11-26-aquaculture", "data", "wc_regions_clean.shp"))
 ```
 
-The average sea surface temperature was calculated from the five year period using `mean()`, then it was converted from Kelvin by subtracting 273.15 to Celsius.
+I calculated the average sea surface temperature over the five-year period using `mean()`, then converted the values from Kelvin to Celsius by subtracting 273.15.
 
 ```{r}
 #| label: Find average SST
@@ -150,13 +150,13 @@ resampled_depth <- resample(crop_depth, sst_mean_c, method = "bilinear")
 
 ## Workflow: Finding a suitable location
 
-The following five steps were done to build a function that can find suitable aquaculture locations for marine species by inputting their required sea surface temperature and depth.
+I completed the following five steps to build a function that can find suitable aquaculture locations for marine species based on their required sea surface temperature and depth.
 
 ### Step 1. Reclassifying based on conditions
 
-Pertaining to the datasets, sst and depth were reclassified into 0s and 1s coinciding suitability of locations by creating a reclassification matrix.
+For the datasets, I reclassified sst and depth into 0s and 1s to represent the suitability of each location by creating a reclassification matrix.
 
-Rows in the matrix are as following:
+The rows in the matrix are:
 
 - Outside the lower range receive 0
 - Suitable condition within range receives 1
@@ -218,15 +218,15 @@ suitable_zones <- lapp(depth_sst_zones,
 
 ### Step 3. Rasterize EEZ regions
 
-EEZ data was rasterized by Region ID.
+I rasterized the EEZ data by Region, which will display the names for each region.
 
 ```{r}
 #| label: Rasterizing EEZ
 # Convert to raster
-eez_raster <- rasterize(eez_data, suitable_zones, field = "rgn_id")
+eez_raster <- rasterize(eez_data, suitable_zones, field = "rgn")
 ```
 
-The EEZ raster values 1 through 5 are assigned as the following:
+The EEZ raster have five regions:
 
 1.  Oregon
 2.  Northern California
@@ -239,37 +239,42 @@ The EEZ raster values 1 through 5 are assigned as the following:
 #| fig-cap: Exclusive Economic Zones on the West Coast
 #| fig-width: 4
 #| fig-height: 5
-plot(eez_raster, axes = FALSE) 
+# Plot to view EEZ regions
+plot(eez_raster, axes = FALSE,
+main = "West Coast Exclusive\nEconomic Zones (EEZs)",
+plg = list(title = "Regional Zones"),
+mar = c(2, 2, 3, 8)
+ )
 ```
 
 ### Step 4. Calculate the suitable areas within each EEZ region
 
-Before moving onto any other spatial operations, I used `cellSize()` to compute the true area (km\^2) of each cell to determine the specific locations within EEZ.
+Before moving onto any other spatial operations, I used `cellSize()` to compute the true area (km\^2) of each cell to determine the specific locations within the EEZ regions.
 
 ```{r}
 # Calculate cell size
 cell_size <- cellSize(suitable_zones, unit = "km", mask = TRUE)
 ```
 
-Then set values to 0 that are outside the boundary and use only cells with value 1 to determining the suitable locations using `mask()`.
+Then, I set the values to 0 for anything that is outside the boundary and use only cells with value 1 to determining the suitable locations using `mask()`.
 
 ```{r}
 # Use only the cells with value 1 as suitable in the total area
 suitable_zmask <- mask(cell_size,suitable_zones, maskvalues = 0)
 ```
 
-Use the `zonal()` operation to apply the sum of area using the EEZ raster and the masked suitable zones.
+I used the `zonal()` operation to apply the sum of area using the EEZ raster and the masked suitable zones.
 
 ```{r}
 # Select raster cells by suitable zpmes inside EEZ
 desired_zone <- zonal(suitable_zmask,eez_raster, fun = 'sum', na.rm = TRUE)
 ```
 
-A table was created to show the total suitable area found inside EEZ for oysters.
+
+Then, I created a table to show the total suitable area found inside EEZ for oysters.
 
 ```{r}
 #| label: table for area in EEZ
-#| tbl-cap: Suitable area (km^2) in EEZ by region
 desired_zone |> 
   kable(col.names = c("EEZ region", "Suitable area (km^2)")) |> 
   kable_styling(bootstrap_options = "striped")
@@ -284,24 +289,20 @@ Before mapping, the suitable areas are inputted into a tibble to the `left_join(
 z_tibble <- as_tibble(desired_zone)
 
 # Merge for desired zones to EEZ data
-map_1 <- left_join(eez_data, z_tibble, by = "rgn_id")
+map_1 <- left_join(eez_data, z_tibble, by = "rgn")
 ```
-
-A simple color palette was created for an aesthetically pleasing map of the West Coast.
-
 ```{r}
 # Creating a color palette to differentiate the regions
 color_palette <- c("#d0f0f0", "#5fb3c7", "#1f78a8", "#08306b")
 ```
 
-The first map for the oyster was confirmed to be accurate to the suitable locations determined by EEZ, though it is not shown here but instead shown further ahead.
-
+A map was created to visualize the suitable locations for oysters, which is the final step in streamlining the workflow into a function.
+ 
 ```{r}
 #| label: Oyster West Coast EEZ
 #| fig-cap: "Suitability for oysters in the West Coast EEZ"
 #| warning: false
 #| message: false
-#| output: false
 # Visualize oyster suitable area by EEZ region
 tm_basemap("OpenStreetMap") +
   tm_shape(map_1) +
@@ -318,20 +319,21 @@ tm_basemap("OpenStreetMap") +
   tm_text(text = "rgn_key", size = 0.7, col = "grey20") +
   tm_compass(type = "8star",
         size = 2, position = c("right", "top")) +
-  tm_scalebar(position = c("left", "bottom"), size = 5) +
+  tm_scalebar(position = c("left", "bottom"), size = 3) +
   tm_options(component.autoscale = FALSE) +
   tm_title("Suitable Oyster Aquaculture\nin the West Coast by EEZ", size = 1)
 ```
 
-A table was created to show the suitable areas from the total area available inside EEZ by region. This depicts that only a small portion of areas inside suitable regions meet the criteria for both sea surface temperature and depth with the highest being 2.2% suitability in Central California.
+A table was created to show the suitable areas from the total area available inside EEZ by region. This depicts that only a small portion of areas inside suitable regions meet the criteria for both sea surface temperature and depth with the highest being 4.6% in Washington and the second highest being 2.2% suitability in Central California.
 
 ```{r}
 # Create a table for area by region and suitability
 map_1 |>
   st_drop_geometry() |>
-  select(rgn_id, area, area_km2) |>
+  select(rgn, area, area_km2) |>
   arrange(desc(area)) |>
   mutate(pct_suitable = area / area_km2 * 100) |>
+  arrange(desc(pct_suitable)) |> 
   kable(
     digits = 1,
     col.names = c(
@@ -357,6 +359,8 @@ The function utilizes the five steps detailed above and creates a map or a table
 - minimum and maximum SST
 - minimum and maximum depth
 - "species name"
+
+This was created to streamline the workflow and become resuable for identifying suitabl aquaculture locations for any marine species along the West Coast region. by inputting the requirements (sst and depth), the function will return the total suitable area and creates a map specifying the locations along the coast that meet the conditions. For the second species in this analysis, I can use the function rather than repeat the entire workflow process.
 
 ```{r}
 #| label: Function
@@ -407,7 +411,7 @@ zone_fun <- function(sst, depth){
     fun = zone_fun)
     
 # Step 3. Convert to raster
-    eez_raster <- rasterize(eez_data, suitable_zones, field = "rgn_id")
+    eez_raster <- rasterize(eez_data, suitable_zones, field = "rgn")
     
 # Step 4. Calculate cell size
     cell_size <- cellSize(suitable_zones, unit = "km", mask = TRUE)
@@ -424,7 +428,7 @@ zone_fun <- function(sst, depth){
     z_tibble <- as_tibble(desired_zone)
     
 # Merge for desired EEZ regions
-    map <- left_join(eez_data, z_tibble, by = "rgn_id")
+    map <- left_join(eez_data, z_tibble, by = "rgn")
 
 # Create color palette   
    color_palette <- c("#d0f0f0", "#5fb3c7", "#1f78a8", "#08306b")
@@ -452,7 +456,7 @@ zone_fun <- function(sst, depth){
 # Create a table
 
 table <- map |> 
-  select(rgn_id, area, area_km2) |>
+  select(rgn, area, area_km2) |>
   arrange(desc(area)) |>
   mutate(pct_suitable = area / area_km2 * 100) |>
   st_drop_geometry()
@@ -466,15 +470,20 @@ return(list(map_species, table))
 
 ## Osysters
 
-For oyster species, inputting:
+For oyster species, I used the `eez_species()` inputting:
 
-- 11- 30 (°C)
-- 0 - 70 (meters)
-- Oysters
+- Minimum SST: 11 (°C)
+- Maximum SST: 30 (°C)
+- Minimum Depth: 0 (meters)
+- Maximum depth: 70 (meters)
+- Species: Oysters
+
+This produced a map of the West Coast showing suitable locations for oysters and a table with percentage of total area that is suitable for aquaculture.
 
 ```{r}
-#| label: map for oyster 
-#| fig-cap: Map of the West Coast showcasing the suitable areas that meet several oyster's requirements for aquaculture possibilites based on Exclusive Economic Zones. 
+#| label: map for oyster
+#| code-fold: show
+#| fig-cap:  Suitable areas for Oysters aquaculture based on sea surface temperature and depth, categorized by West Coast Exclusive Economic Zones.
 #| warning: false
 #| fig-width: 6
 #| fig-height: 5
@@ -485,16 +494,18 @@ oyster[[1]]
 
 ```{r}
 #| label: table for oysters
-#| tbl-cap: Table depicting the total area (Km^2) by EEZ regions in the West Coast for several oyster species.
-# Make a table for blue mussel
-knitr::kable(oyster[[2]],
+#| tbl-cap: Total Suitable Area (Km²) for Oysters by West Coast EEZ Region.
+# Make a table by descending order of suitable %
+oyster[[2]] |> 
+dplyr::arrange(desc(dplyr::pick(4))) |> 
+knitr::kable(
 digits = 2, col.names = c("EEZ Region",
       " Suitable Area (km²)",
       "Total EEZ Area (km²)",
       "Suitable (%)"))
 ```
 
-The best EEZ region for oysters is in Central California with 2.16% of the total area being suitable and 1.61% within Southern California
+The best EEZ region for oysters is in Washington with 4.6% of the total area being suitable, then in Central California with 2.16%, and 1.61% within Southern California.
 
 ## Blue mussels
 
@@ -506,7 +517,8 @@ For blue mussels, inputting:
 
 ```{r}
 #| label: map for blue mussel
-#| fig-cap: Map of the West Coast showcasing the suitable areas that meet the Blue Mussel's requirements for aquaculture possibilites based on Exclusive Economic Zones.
+#| code-fold: show
+#| fig-cap: Suitable areas for Blue Mussel aquaculture based on sea surface temperature and depth, categorized by West Coast Exclusive Economic Zones.
 #| warning: false
 #| fig-width: 6
 #| fig-height: 5
@@ -517,26 +529,28 @@ blue_mussels[[1]]
 
 ```{r}
 #| label: table for blue mussel
-#| tbl-cap: Table depicting the total area (Km^2) by EEZ regions in the West Coast for Blue Mussel species.
-# Make a table for blue mussel
-knitr::kable(blue_mussels[[2]],
+#| tbl-cap: Total Suitable Area (Km²) for Blue Mussel by West Coast EEZ Region.
+# Make a table by descending order of suitable %
+blue_mussels[[2]] |> 
+dplyr::arrange(desc(dplyr::pick(4))) |> 
+knitr::kable(
 digits = 2, col.names = c("EEZ Region",
       " Suitable Area (km²)",
       "Total EEZ Area (km²)",
       "Suitable (%)"))
 ```
 
-The best EEZ region for blue mussels is in Washington with 9.78% of the total area being suitable and 1.93% within Central California
+The best EEZ region for blue mussels is in Washington with 9.78% of the total area being suitable and 1.93% within Central California.
 
 # Discussion
 
-The different requirements per species resulted in different suitable geographic regions on the West Coast. The blue mussels are inclined to colder waters, such as those found in Washingoton, while oysters are inclined to slightly warmer waters, from Central to Southern California, for optimal growth. A limitation that may impact these results can come from the sea surface temperature data ranging from 2008 to 2012, which may need to be expanded in order to capture the patterns of annual or seasonal changes, expecially within the 2020's as there have been numerous record breaking temperatures. For blue mussels, warming waters affects growth not ocean acidification (OA) though the study was limited to adults excluding larval stage (Matoo et al. 2021). OA may not be a factor into blue mussel growth, but there could be others that could increase or decrease the suitable zones beyond temperature and depth. The ocean can be limited by national jurisdiction by the military or even energy production which reduces the available space for aquaculture (Gentry et al. 2017).
+The different requirements per species resulted in different suitable geographic regions on the West Coast. The blue mussels are inclined to colder waters, such as those found in Washingoton, while oysters are inclined to slightly warmer waters, from Central to Southern California, for optimal growth. A limitation that may impact these results can come from the sea surface temperature data ranging from 2008 to 2012, which may need to be expanded in order to capture the patterns of annual or seasonal changes, especially within the 2020's as there have been numerous record breaking temperatures. For blue mussels, warming waters affects growth not ocean acidification (OA) though the study was limited to adults excluding larval stage (Matoo et al. 2021). OA may not be a factor into blue mussel growth, but there could be others that could increase or decrease the suitable zones beyond temperature and depth. The ocean can be limited by national jurisdiction by the military or even energy production which reduces the available space for aquaculture (Gentry et al. 2017).
 
 ## Future direction
 
 1.  **Demands:** High demands on resources can intensify animal farming and inputs such as energy or ecosystem services like nutrient cycling (Hall et al. 2011).
 2.  **Development:** To further understand future development of marine aquaculture across the world, research and policy development is needed on the integration of growth potential with economic and social aspects that coincide with aquaculture (Gentry et al. 2017).
-3.  **Consideration:** Several communities are dependent on traditional fisheries and would benefit from consideration by integrating social, political, cultural, ecological dimensions into aquaculture planning where policymakers can practice expansion rather than replacement and support an equitable and sustainable seafood future ().
+3.  **Consideration:** Several communities are dependent on traditional fisheries and would benefit from consideration by integrating social, political, cultural, ecological dimensions into aquaculture planning where policymakers can practice expansion rather than replacement and support an equitable and sustainable seafood future (Sierra Castillo et al. 2026).
 
 # References
 
