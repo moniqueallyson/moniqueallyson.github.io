@@ -236,7 +236,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#step-2.-identify-overlapping-suitable-conditions" id="toc-step-2.-identify-overlapping-suitable-conditions" class="nav-link" data-scroll-target="#step-2.-identify-overlapping-suitable-conditions">Step 2. Identify overlapping suitable conditions</a></li>
   <li><a href="#step-3.-rasterize-eez-regions" id="toc-step-3.-rasterize-eez-regions" class="nav-link" data-scroll-target="#step-3.-rasterize-eez-regions">Step 3. Rasterize EEZ regions</a></li>
   <li><a href="#step-4.-calculate-the-suitable-areas-within-each-eez-region" id="toc-step-4.-calculate-the-suitable-areas-within-each-eez-region" class="nav-link" data-scroll-target="#step-4.-calculate-the-suitable-areas-within-each-eez-region">Step 4. Calculate the suitable areas within each EEZ region</a></li>
-  <li><a href="#step-5.-join-results-to-eez-regions-and-map-suitable-location" id="toc-step-5.-join-results-to-eez-regions-and-map-suitable-location" class="nav-link" data-scroll-target="#step-5.-join-results-to-eez-regions-and-map-suitable-location">Step 5. Join results to EEZ regions and map suitable location</a></li>
+  <li><a href="#step-5.-join-results-to-eez-regions-and-map-suitable-locations" id="toc-step-5.-join-results-to-eez-regions-and-map-suitable-locations" class="nav-link" data-scroll-target="#step-5.-join-results-to-eez-regions-and-map-suitable-locations">Step 5. Join results to EEZ regions and map suitable locations</a></li>
   </ul></li>
   </ul></li>
   <li><a href="#function-find-suitable-area-for-marine-species" id="toc-function-find-suitable-area-for-marine-species" class="nav-link" data-scroll-target="#function-find-suitable-area-for-marine-species">Function: Find Suitable Area for Marine Species</a></li>
@@ -344,7 +344,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td>Exclusive Economic Zones (West Coast Region)</td>
-<td>Martitime boundaries use for the creation of species distribution lists per country</td>
+<td>Maritime boundaries used for the creation of species distribution lists per country</td>
 <td><a href="https://www.marineregions.org/eez.php">Marine Regions</a></td>
 </tr>
 <tr class="odd">
@@ -379,7 +379,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>eez_data <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="fu">here</span>(<span class="st">"posts"</span>, <span class="st">"2026-11-26-aquaculture"</span>, <span class="st">"data"</span>, <span class="st">"wc_regions_clean.shp"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>I calculated the average sea surface temperature over the five-year period using <code>mean()</code>, then converted the values from Kelvin to Celsius by subtracting 273.15.</p>
+<p>I calculated the average sea surface temperature over the five years using <code>mean()</code>, then converted the values from Kelvin to Celsius by subtracting 273.15.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -426,8 +426,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The rows in the matrix are:</p>
 <ul>
 <li>Outside the lower range receive 0</li>
-<li>Suitable condition within range receives 1</li>
-<li>Outside the higher range receive 0</li>
+<li>Suitable conditions within range receive 1</li>
+<li>Outside the higher range receives 0</li>
 </ul>
 <div class="cell">
 <details class="code-fold">
@@ -498,7 +498,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>eez_raster <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(eez_data, suitable_zones, <span class="at">field =</span> <span class="st">"rgn"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The EEZ raster have five regions:</p>
+<p>The EEZ raster has five regions:</p>
 <ol type="1">
 <li>Oregon</li>
 <li>Northern California</li>
@@ -536,7 +536,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>cell_size <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(suitable_zones, <span class="at">unit =</span> <span class="st">"km"</span>, <span class="at">mask =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Then, I set the values to 0 for anything that is outside the boundary and use only cells with value 1 to determining the suitable locations using <code>mask()</code>.</p>
+<p>Then, I set the values to 0 for anything that is outside the boundary and use only cells with value 1 to determine the suitable locations using <code>mask()</code>.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -594,8 +594,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="step-5.-join-results-to-eez-regions-and-map-suitable-location" class="level3">
-<h3 class="anchored" data-anchor-id="step-5.-join-results-to-eez-regions-and-map-suitable-location">Step 5. Join results to EEZ regions and map suitable location</h3>
+<section id="step-5.-join-results-to-eez-regions-and-map-suitable-locations" class="level3">
+<h3 class="anchored" data-anchor-id="step-5.-join-results-to-eez-regions-and-map-suitable-locations">Step 5. Join results to EEZ regions and map suitable locations</h3>
 <p>Before mapping, the suitable areas are inputted into a tibble to the <code>left_join()</code> with EEZ.</p>
 <div class="cell">
 <details class="code-fold">
@@ -647,7 +647,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>A table was created to show the suitable areas from the total area available inside EEZ by region. This depicts that only a small portion of areas inside suitable regions meet the criteria for both sea surface temperature and depth with the highest being 4.6% in Washington and the second highest being 2.2% suitability in Central California.</p>
+<p>A table was created to show the suitable areas from the total area available inside the EEZ by region. This depicts that only a small portion of areas inside suitable regions meet the criteria for both sea surface temperature and depth, with the highest being 4.6% in Washington and the second highest being 2.2% suitability in Central California.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -730,7 +730,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>minimum and maximum depth</li>
 <li>“species name”</li>
 </ul>
-<p>This was created to streamline the workflow and become resuable for identifying suitabl aquaculture locations for any marine species along the West Coast region. by inputting the requirements (sst and depth), the function will return the total suitable area and creates a map specifying the locations along the coast that meet the conditions. For the second species in this analysis, I can use the function rather than repeat the entire workflow process.</p>
+<p>This was created to streamline the workflow and become reusable for identifying suitabl aquaculture locations for any marine species along the West Coast region. by inputting the requirements (sst and depth), the function will return the total suitable area and create a map specifying the locations along the coast that meet the conditions. For the second species in this analysis, I can use the function rather than repeat the entire workflow process.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -840,7 +840,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>Results</h1>
 <section id="osysters" class="level2">
 <h2 class="anchored" data-anchor-id="osysters">Osysters</h2>
-<p>For oyster species, I used the <code>eez_species()</code> inputting:</p>
+<p>For oyster species, I used the <code>eez_species()</code> function inputting:</p>
 <ul>
 <li>Minimum SST: 11 (°C)</li>
 <li>Maximum SST: 30 (°C)</li>
@@ -848,7 +848,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Maximum depth: 70 (meters)</li>
 <li>Species: Oysters</li>
 </ul>
-<p>This produced a map of the West Coast showing suitable locations for oysters and a table with percentage of total area that is suitable for aquaculture.</p>
+<p>This produced a map of the West Coast showing suitable locations for oysters and a table with the percentage of the total area that is suitable for aquaculture.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
@@ -929,7 +929,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </div>
 </div>
-<p>The best EEZ region for oysters is in Washington with 4.6% of the total area being suitable, then in Central California with 2.16%, and 1.61% within Southern California.</p>
+<p>The best EEZ region for oysters is in Washington, with 4.6% of the total area being suitable, then in Central California with 2.16%, and 1.61% within Southern California.</p>
 </section>
 <section id="blue-mussels" class="level2">
 <h2 class="anchored" data-anchor-id="blue-mussels">Blue mussels</h2>
@@ -1019,18 +1019,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </div>
 </div>
-<p>The best EEZ region for blue mussels is in Washington with 9.78% of the total area being suitable and 1.93% within Central California.</p>
+<p>The best EEZ region for blue mussels is in Washington, with 9.78% of the total area being suitable and 1.93% within Central California.</p>
 </section>
 </section>
 <section id="discussion" class="level1">
 <h1>Discussion</h1>
-<p>The different requirements per species resulted in different suitable geographic regions on the West Coast. The blue mussels are inclined to colder waters, such as those found in Washingoton, while oysters are inclined to slightly warmer waters, from Central to Southern California, for optimal growth. A limitation that may impact these results can come from the sea surface temperature data ranging from 2008 to 2012, which may need to be expanded in order to capture the patterns of annual or seasonal changes, especially within the 2020’s as there have been numerous record breaking temperatures. For blue mussels, warming waters affects growth not ocean acidification (OA) though the study was limited to adults excluding larval stage (Matoo et al.&nbsp;2021). OA may not be a factor into blue mussel growth, but there could be others that could increase or decrease the suitable zones beyond temperature and depth. The ocean can be limited by national jurisdiction by the military or even energy production which reduces the available space for aquaculture (Gentry et al.&nbsp;2017).</p>
+<p>The different requirements per species resulted in different suitable geographic regions on the West Coast. The blue mussels are inclined to colder waters, such as those found in Washington, while oysters are inclined to slightly warmer waters, from Central to Southern California, for optimal growth. A limitation that may impact these results can come from the sea surface temperature data ranging from 2008 to 2012, which may need to be expanded in order to capture the patterns of annual or seasonal changes, especially within the 2020’s as there have been numerous record breaking temperatures. For blue mussels, warming waters affects growth not ocean acidification (OA), though the study was limited to adults, excluding the larval stage (Matoo et al.&nbsp;2021). OA may not be a factor into blue mussel growth, but there could be others that could increase or decrease the suitable zones beyond temperature and depth. The ocean can be limited by national jurisdiction, the military, or even energy production, which reduces the available space for aquaculture (Gentry et al.&nbsp;2017).</p>
 <section id="future-direction" class="level2">
 <h2 class="anchored" data-anchor-id="future-direction">Future direction</h2>
 <ol type="1">
 <li><strong>Demands:</strong> High demands on resources can intensify animal farming and inputs such as energy or ecosystem services like nutrient cycling (Hall et al.&nbsp;2011).</li>
 <li><strong>Development:</strong> To further understand future development of marine aquaculture across the world, research and policy development is needed on the integration of growth potential with economic and social aspects that coincide with aquaculture (Gentry et al.&nbsp;2017).</li>
-<li><strong>Consideration:</strong> Several communities are dependent on traditional fisheries and would benefit from consideration by integrating social, political, cultural, ecological dimensions into aquaculture planning where policymakers can practice expansion rather than replacement and support an equitable and sustainable seafood future (Sierra Castillo et al.&nbsp;2026).</li>
+<li><strong>Consideration:</strong> Several communities are dependent on traditional fisheries and would benefit from consideration by integrating social, political, cultural, and ecological dimensions into aquaculture planning, where policymakers can practice expansion rather than replacement and support an equitable and sustainable seafood future (Sierra Castillo et al.&nbsp;2026).</li>
 </ol>
 </section>
 </section>
@@ -1041,7 +1041,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Matoo OB, Lannig G, Bock C, Sokolova IM. Temperature but not ocean acidification affects energy metabolism and enzyme activities in the blue mussel, Mytilus edulis. Ecol Evol. 2021; 11: 3366–3379. <a href="https://doi.org/10.1002/ece3.7289">available here</a></p>
 <p>Sierra Castillo, L., Ferguson Irlanda, C.E., Gómez Andújar, N. et al.&nbsp;To feed the world, recognize the interconnectedness of aquaculture and fisheries. npj Ocean Sustain 5, 34 (2026). <a href="https://doi.org/10.1038/s44183-026-00197-y">available here</a></p>
 <p>United Nations. (2022). Goal 14: Conserve and sustainably use the oceans, seas and marine resources. United Nations Sustainable Development; United Nations. <a href="https://www.un.org/sustainabledevelopment/oceans/">available here</a></p>
-<p>What is the “EEZ?” - NOAA ocean exploration. (2020, July 29). NOAA Ocean Exploration. <a href="https://oceanexplorer.noaa.gov/ocean-fact/useez/">available here</a></p>
+<p>What is the “EEZ?” - NOAA Ocean Exploration. (2020, July 29). NOAA Ocean Exploration. <a href="https://oceanexplorer.noaa.gov/ocean-fact/useez/">available here</a></p>
 
 
 </section>

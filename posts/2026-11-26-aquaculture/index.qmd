@@ -79,7 +79,7 @@ The datasets that I used throughout this analysis are shown below:
 | Dataset | Description | Source |
 |------------------------|------------------------|------------------------|
 | Bathymetry (depth) | Characterizes the depth of the ocean | [General Bathymetric Chart of the Oceans](https://www.gebco.net/data-products/gridded-bathymetry-data#area) |
-| Exclusive Economic Zones (West Coast Region) | Martitime boundaries use for the creation of species distribution lists per country | [Marine Regions](https://www.marineregions.org/eez.php) |
+| Exclusive Economic Zones (West Coast Region) | Maritime boundaries used for the creation of species distribution lists per country | [Marine Regions](https://www.marineregions.org/eez.php) |
 | Average Annual Sea Surface Temperature | from the years 2008 to 2012 within the region | [NOAA](https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php) |
 
 ### Load and inspect data
@@ -111,7 +111,7 @@ depth <- rast(here("posts", "2026-11-26-aquaculture", "data", "depth.tif"))
 eez_data <- sf::st_read(here("posts", "2026-11-26-aquaculture", "data", "wc_regions_clean.shp"))
 ```
 
-I calculated the average sea surface temperature over the five-year period using `mean()`, then converted the values from Kelvin to Celsius by subtracting 273.15.
+I calculated the average sea surface temperature over the five years using `mean()`, then converted the values from Kelvin to Celsius by subtracting 273.15.
 
 ```{r}
 #| label: Find average SST
@@ -159,8 +159,8 @@ For the datasets, I reclassified sst and depth into 0s and 1s to represent the s
 The rows in the matrix are:
 
 - Outside the lower range receive 0
-- Suitable condition within range receives 1
-- Outside the higher range receive 0
+- Suitable conditions within range receive 1
+- Outside the higher range receives 0
 
 ```{r}
 # Variables for min and max SST
@@ -226,7 +226,7 @@ I rasterized the EEZ data by Region, which will display the names for each regio
 eez_raster <- rasterize(eez_data, suitable_zones, field = "rgn")
 ```
 
-The EEZ raster have five regions:
+The EEZ raster has five regions:
 
 1.  Oregon
 2.  Northern California
@@ -256,7 +256,7 @@ Before moving onto any other spatial operations, I used `cellSize()` to compute 
 cell_size <- cellSize(suitable_zones, unit = "km", mask = TRUE)
 ```
 
-Then, I set the values to 0 for anything that is outside the boundary and use only cells with value 1 to determining the suitable locations using `mask()`.
+Then, I set the values to 0 for anything that is outside the boundary and use only cells with value 1 to determine the suitable locations using `mask()`.
 
 ```{r}
 # Use only the cells with value 1 as suitable in the total area
@@ -280,7 +280,7 @@ desired_zone |>
   kable_styling(bootstrap_options = "striped")
 ```
 
-### Step 5. Join results to EEZ regions and map suitable location
+### Step 5. Join results to EEZ regions and map suitable locations
 
 Before mapping, the suitable areas are inputted into a tibble to the `left_join()` with EEZ.
 
@@ -324,7 +324,7 @@ tm_basemap("OpenStreetMap") +
   tm_title("Suitable Oyster Aquaculture\nin the West Coast by EEZ", size = 1)
 ```
 
-A table was created to show the suitable areas from the total area available inside EEZ by region. This depicts that only a small portion of areas inside suitable regions meet the criteria for both sea surface temperature and depth with the highest being 4.6% in Washington and the second highest being 2.2% suitability in Central California.
+A table was created to show the suitable areas from the total area available inside the EEZ by region. This depicts that only a small portion of areas inside suitable regions meet the criteria for both sea surface temperature and depth, with the highest being 4.6% in Washington and the second highest being 2.2% suitability in Central California.
 
 ```{r}
 # Create a table for area by region and suitability
@@ -360,7 +360,7 @@ The function utilizes the five steps detailed above and creates a map or a table
 - minimum and maximum depth
 - "species name"
 
-This was created to streamline the workflow and become resuable for identifying suitabl aquaculture locations for any marine species along the West Coast region. by inputting the requirements (sst and depth), the function will return the total suitable area and creates a map specifying the locations along the coast that meet the conditions. For the second species in this analysis, I can use the function rather than repeat the entire workflow process.
+This was created to streamline the workflow and become reusable for identifying suitabl aquaculture locations for any marine species along the West Coast region. by inputting the requirements (sst and depth), the function will return the total suitable area and create a map specifying the locations along the coast that meet the conditions. For the second species in this analysis, I can use the function rather than repeat the entire workflow process.
 
 ```{r}
 #| label: Function
@@ -470,7 +470,7 @@ return(list(map_species, table))
 
 ## Osysters
 
-For oyster species, I used the `eez_species()` inputting:
+For oyster species, I used the `eez_species()` function inputting:
 
 - Minimum SST: 11 (°C)
 - Maximum SST: 30 (°C)
@@ -478,7 +478,7 @@ For oyster species, I used the `eez_species()` inputting:
 - Maximum depth: 70 (meters)
 - Species: Oysters
 
-This produced a map of the West Coast showing suitable locations for oysters and a table with percentage of total area that is suitable for aquaculture.
+This produced a map of the West Coast showing suitable locations for oysters and a table with the percentage of the total area that is suitable for aquaculture.
 
 ```{r}
 #| label: map for oyster
@@ -505,7 +505,7 @@ digits = 2, col.names = c("EEZ Region",
       "Suitable (%)"))
 ```
 
-The best EEZ region for oysters is in Washington with 4.6% of the total area being suitable, then in Central California with 2.16%, and 1.61% within Southern California.
+The best EEZ region for oysters is in Washington, with 4.6% of the total area being suitable, then in Central California with 2.16%, and 1.61% within Southern California.
 
 ## Blue mussels
 
@@ -540,17 +540,17 @@ digits = 2, col.names = c("EEZ Region",
       "Suitable (%)"))
 ```
 
-The best EEZ region for blue mussels is in Washington with 9.78% of the total area being suitable and 1.93% within Central California.
+The best EEZ region for blue mussels is in Washington, with 9.78% of the total area being suitable and 1.93% within Central California.
 
 # Discussion
 
-The different requirements per species resulted in different suitable geographic regions on the West Coast. The blue mussels are inclined to colder waters, such as those found in Washingoton, while oysters are inclined to slightly warmer waters, from Central to Southern California, for optimal growth. A limitation that may impact these results can come from the sea surface temperature data ranging from 2008 to 2012, which may need to be expanded in order to capture the patterns of annual or seasonal changes, especially within the 2020's as there have been numerous record breaking temperatures. For blue mussels, warming waters affects growth not ocean acidification (OA) though the study was limited to adults excluding larval stage (Matoo et al. 2021). OA may not be a factor into blue mussel growth, but there could be others that could increase or decrease the suitable zones beyond temperature and depth. The ocean can be limited by national jurisdiction by the military or even energy production which reduces the available space for aquaculture (Gentry et al. 2017).
+The different requirements per species resulted in different suitable geographic regions on the West Coast. The blue mussels are inclined to colder waters, such as those found in Washington, while oysters are inclined to slightly warmer waters, from Central to Southern California, for optimal growth. A limitation that may impact these results can come from the sea surface temperature data ranging from 2008 to 2012, which may need to be expanded in order to capture the patterns of annual or seasonal changes, especially within the 2020’s as there have been numerous record breaking temperatures. For blue mussels, warming waters affects growth not ocean acidification (OA), though the study was limited to adults, excluding the larval stage (Matoo et al. 2021). OA may not be a factor into blue mussel growth, but there could be others that could increase or decrease the suitable zones beyond temperature and depth. The ocean can be limited by national jurisdiction, the military, or even energy production, which reduces the available space for aquaculture (Gentry et al. 2017).
 
 ## Future direction
 
 1.  **Demands:** High demands on resources can intensify animal farming and inputs such as energy or ecosystem services like nutrient cycling (Hall et al. 2011).
 2.  **Development:** To further understand future development of marine aquaculture across the world, research and policy development is needed on the integration of growth potential with economic and social aspects that coincide with aquaculture (Gentry et al. 2017).
-3.  **Consideration:** Several communities are dependent on traditional fisheries and would benefit from consideration by integrating social, political, cultural, ecological dimensions into aquaculture planning where policymakers can practice expansion rather than replacement and support an equitable and sustainable seafood future (Sierra Castillo et al. 2026).
+3.  **Consideration:** Several communities are dependent on traditional fisheries and would benefit from consideration by integrating social, political, cultural, and ecological dimensions into aquaculture planning, where policymakers can practice expansion rather than replacement and support an equitable and sustainable seafood future (Sierra Castillo et al. 2026).
 
 # References
 
@@ -564,4 +564,4 @@ Sierra Castillo, L., Ferguson Irlanda, C.E., Gómez Andújar, N. et al. To feed 
 
 United Nations. (2022). Goal 14: Conserve and sustainably use the oceans, seas and marine resources. United Nations Sustainable Development; United Nations. [available here](https://www.un.org/sustainabledevelopment/oceans/)
 
-What is the “EEZ?” - NOAA ocean exploration. (2020, July 29). NOAA Ocean Exploration. [available here](https://oceanexplorer.noaa.gov/ocean-fact/useez/)
+What is the “EEZ?” - NOAA Ocean Exploration. (2020, July 29). NOAA Ocean Exploration. [available here](https://oceanexplorer.noaa.gov/ocean-fact/useez/)
