@@ -24,15 +24,15 @@ editor_options:
 
 ## What is the Future of Food Security?
 
-Marine aquaculture has the potential to be a more sustainable option to create future food security than the alternative land-based approach as the rising human population is estimated to reach 10 billion by 2050 (Gentry et al, 2017). Traditional farming is highly resource intensive. Beef production uses 61.1kg of grain and 28 kg for pork production, while 1 kg of finfish would use less than 13.5 kg of grain (Hall et al. 2011). Despite the promising solution, there is very little known about the areas on where species can thrive and aquacultures can succeed. Gentry et al. calculated the growth performance index and spatially assessed the location for general growing potential for suitable fish and bivalves (2017).
+Marine aquaculture could be a more sustainable option for future food security than land-based alternatives, as the human population is estimated to reach 10 billion by 2050 (Gentry et al., 2017). Traditional farming is highly resource-intensive. Beef production uses 61.1 kg of grain and pork production uses 28 kg, while 1 kg of finfish uses less than 13.5 kg of grain (Hall et al. 2011). Despite the promising solution, there is very little known about the areas where species can thrive, and where aquaculture can succeed. Gentry et al. calculated the growth performance index and spatially assessed the location for general growing potential for suitable fish and bivalves (2017).
 
 ## Why the Ocean?
 
-The Earth’s living space is represented by 99% of water by volume and the ocean contains 97%. For this reason, the United Nations has implemented a Sustainable Development Goal 14 (Life Below Water) to include ocean conservation and encourage marine resources to be utilized efficiently (2022). This also ties into other United Nations' Sustainable Development Goals 1 (No poverty) and 2 (Zero hunger). Marine aquaculture seeks to meet the protein demands with the ocean representing an opportunity for food production with its potential being regarded as mostly untapped in terms of a farming source(Gentry et al. 2017).
+The Earth’s living space is represented by 99% of water by volume and the ocean contains 97%. For this reason, the United Nations has implemented Sustainable Development Goal 14 (Life Below Water) to include ocean conservation and utilize marine resources efficiently (2022). This also ties into other United Nations' Sustainable Development Goals 1 (No Poverty) and 2 (Zero Hunger). Marine aquaculture seeks to meet protein demands, with the ocean representing an opportunity for food production, with its potential being regarded as a mostly untapped farming source(Gentry et al. 2017).
 
 # Research Question
 
-This analysis determines the suitable locations along the west coast for several oyster species and blue mussel using Exclusive Economic Zones(EEZ). EEZ is an area that extends roughly 230 miles beyond a nation's territorial sea which is a boundary on where costal nations have jurisdiction over all resources, living and non-living (NOAA, 2020).
+This analysis determines the suitable locations along the West Coast for several oyster species and blue mussel using Exclusive Economic Zones(EEZ). EEZ is an area that extends roughly 230 miles beyond a nation's territorial sea, which is a boundary on where coastal nations have jurisdiction over all resources, living and non-living (NOAA, 2020).
 
 **Where on the West Coast could oysters develop in aquaculture?**
 
@@ -45,11 +45,11 @@ Suitable growing conditions are dependent on sea surface temperature and ocean d
 | Oyster      | 0 - 70 meters below | 11- 30 °C               |
 | Blue Mussel | 0 - 60 meters below | 5 - 20 °C               |
 
-Blue mussels, *Mytilus edulis*, are eurythermal and well adapted to temperatures of 5–20 °C, with an upper thermal tolerance limit of about 29 °C for adults (Matoo et al. 2021). The depth for blue mussels was found on the website [SeaLifeBase](https://www.sealifebase.ca/search.php) and the oyster's information was given by the instructor.
+Blue mussels, *Mytilus edulis*, are eurythermal and well adapted to temperatures of 5–20 °C, with an upper thermal tolerance limit of about 29 °C for adults (Matoo et al. 2021). The depth for blue mussels was found on the website [SeaLifeBase](https://www.sealifebase.ca/search.php), and the oyster's information was given by the instructor.
 
 ## Set-up
 
-The geospatial analysis ues a few packages to create a function for mapping out the suitable locations throughout the West Coast region, which uses the following:
+The geospatial analysis uses a few packages to create a function for mapping out the suitable locations throughout the West Coast region, which uses the following:
 
 - `tidyverse`: R package for syntax and data structures
 - `sf`: Simple features represents all types of common vector geometry
@@ -78,13 +78,13 @@ The table represents the datasets that are used throughout this analysis in orde
 
 | Dataset | Description | Source |
 |------------------------|------------------------|------------------------|
-| Bathymetry (depth) | Charecterize the depth of the ocean | [General Bathymetric Chart of the ceans](https://www.gebco.net/data-products/gridded-bathymetry-data#area) |
-| Exclusive Exonomic Zones (West Coast Region) | Martitime boundaries use for the creation of species distribtion lists per country | [Marine Regions](https://www.marineregions.org/eez.php) |
+| Bathymetry (depth) | Charecterize the depth of the ocean | [General Bathymetric Chart of the Oceans](https://www.gebco.net/data-products/gridded-bathymetry-data#area) |
+| Exclusive Exonomic Zones (West Coast Region) | Martitime boundaries use for the creation of species distribution lists per country | [Marine Regions](https://www.marineregions.org/eez.php) |
 | Average Annual Sea Surface Temperature | from the years 2008 to 2012 within the region | [NOAA](https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php) |
 
 ### Load and inspect data
 
-The sea surface temperature (SST) came from NOAA in multiple data files from 2008 to 2012. The data files were individually loaded then stacked to create a single raster file. The other two files were simply read accourdingly.
+The sea surface temperature (SST) came from NOAA in multiple data files from 2008 to 2012. The data files were individually loaded, then stacked to create a single raster file. The other two files were simply read accordingly.
 
 ```{r}
 #| label: Load data
@@ -111,7 +111,7 @@ depth <- rast(here("posts", "2026-11-26-aquaculture", "data", "depth.tif"))
 eez_data <- sf::st_read(here("posts", "2026-11-26-aquaculture", "data", "wc_regions_clean.shp"))
 ```
 
-The average sea surface temperature over the 5 year period was calculated and converted from Kelvin to Celsius.
+The average sea surface temperature was calculated from the five year period using `mean()`, then it was converted from Kelvin by subtracting 273.15 to Celsius.
 
 ```{r}
 #| label: Find average SST
@@ -120,15 +120,15 @@ The average sea surface temperature over the 5 year period was calculated and co
 sst_mean_c <- mean(sst, na.rm = TRUE) - 273.15
 ```
 
-Depth and SST had different extents, resolutions, and origins, which were redefined using `resample()` and `crop()` for proper alignment.
-
-Two different CRS between the three datasets:
+#### The three datasets did not share the same coordinate reference system (CRS):
 
 - `depth`: EPSG 4326
 - `sst`: EPSG 9122
 - `eez_data`: EPSG 9122
 
-Since there were two datasets with the same CRS, the choice to change `depth` to match the others was decided.
+Since `sst` and `eez_data` have the same CRS, I decided to reproject `depth` for consistency.
+
+There were inconsistency for extent, resolutions, and origin, so I used `crop()`to trim to `sst`'s extent and `resample()` for the resolution and origin, which will allow for proper alignment.
 
 ```{r}
 #| label: Match extent, resolution
@@ -148,19 +148,19 @@ resampled_depth <- resample(crop_depth, sst_mean_c, method = "bilinear")
   }
 ```
 
-## Suitable location workflow
+## Workflow: Finding a suitable location
 
-The following five steps are to build a function that will be used later to find suitable locations for marine species based on their sst and depth requirements.
+The following five steps were done to build a function that can find suitable aquaculture locations for marine species by inputting their required sea surface temperature and depth.
 
 ### Step 1. Reclassifying based on conditions
 
-Both sst and depth were reclassified into 0's and 1's coinciding suitability of locations by creating a reclassification matrix.
+Pertaining to the datasets, sst and depth were reclassified into 0s and 1s coinciding suitability of locations by creating a reclassification matrix.
 
 Rows in the matrix are as following:
 
-- outside the lower range receive 0
-- suitable condition within range receives 1
-- outside the higher range recieve 0
+- Outside the lower range receive 0
+- Suitable condition within range receives 1
+- Outside the higher range receive 0
 
 ```{r}
 # Variables for min and max SST
@@ -198,16 +198,16 @@ zone_sst <- classify(sst_mean_c, rcl = rcl_sst)
 
 zone_depth <- classify(resampled_depth, rcl = rcl_depth)
 
-# Combine to adhere to satisfy both sst and depth for suitable zones
+# Combine suitable zones
 depth_sst_zones <- c(zone_sst, zone_depth)
 ```
 
-### Step 2. Combine with map algebra
+### Step 2. Identify overlapping suitable conditions
 
-After reclassification, a function for map alegbra using `lapp()` to layers as arguments.
+After I reclassified sst and depth, I combined the two layers with map algebra to find locations that meet both conditions. I used `lapp()` as it can combine layers as separate positional arguments, which will have cells with the value of 1 be considered suitable after multiplied to each other.
 
 ```{r}
-
+# 
 zone_fun <- function(sst, depth){
   sst * depth
 }
@@ -244,14 +244,14 @@ plot(eez_raster, axes = FALSE)
 
 ### Step 4. Calculate the suitable areas within each EEZ region
 
-Before moving onto any other spatial operations, `cellSize()` was used to compute the true area (km\^2) of each cell to determine the suitable locations within EEZ.
+Before moving onto any other spatial operations, I used `cellSize()` to compute the true area (km\^2) of each cell to determine the specific locations within EEZ.
 
 ```{r}
 # Calculate cell size
 cell_size <- cellSize(suitable_zones, unit = "km", mask = TRUE)
 ```
 
-Then set values to 0 that are outside the boundary and use only cells with value 1 to determing the suitable locations using `mask()`.
+Then set values to 0 that are outside the boundary and use only cells with value 1 to determining the suitable locations using `mask()`.
 
 ```{r}
 # Use only the cells with value 1 as suitable in the total area

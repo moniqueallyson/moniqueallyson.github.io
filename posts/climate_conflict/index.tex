@@ -1,0 +1,379 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Is there a connection between climate change and conflict?},
+  pdfauthor={Monique Allyson Hernandez},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Is there a connection between climate change and conflict?}
+\author{Monique Allyson Hernandez}
+\date{2026-12-02}
+\begin{document}
+\maketitle
+
+
+\section{Climate change and conflict}\label{climate-change-and-conflict}
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/drought.webp}}
+
+Climate change affects those living and non-living without
+discrimination, impacting those who contribute the least. With the
+increase in natural disasters, there is speculation that there is a
+connection between climate change and violent conflict arising from
+impacted resources and the inability to access basic essentials (Bowles
+et al., 2015).
+
+\section{The Case Study: Climate and Conflict
+Research}\label{the-case-study-climate-and-conflict-research}
+
+The link between climate change and conflict has been a conflict in its
+own between researchers, policy makers, and journalists. Articles
+claiming for the strong connection have been discussed to suffer from
+shortcomings with sampling selection (Buhaug et al.~2015). A study by
+Adams et al.~conducted a systematic review of literature focusing on
+sampling bias, specifically a streetlight effect, as well as choosing
+from stigmatized countries known for violence, a type of convenience
+bias (2018). One of the methods used to understand the sampling bias was
+surveying the relevant academic literature from 1990--2017 using the
+Scopus database (2018).
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{images/frequency.webp}}
+
+}
+
+\caption{From: Sampling bias in climate--conflict research (Adams et
+al.~2018)}
+
+\end{figure}%
+
+This figure shows the amount of times a continent was mentioned with the
+most being Africa followed by Asia, as some parts of the regions have
+been perceived to be more violent than peaceful. The analysis continues
+to evaluate other choices of study regarding conflict and climate change
+and uncovered that 11 out of 20 high-climate risk-countries were not
+discussed at all (Guatemala, Haiti, Honduras, Kiribati, Marshall
+Islands, Micronesia, Nicaragua, Philippines, Seychelles, Tuvalu and
+Yemen) (Adams et al.~2019). The reasoning for this could be numerous
+such as there is a greater interest in conflict-prone countries,
+accessibility, and basing countries off those who are known on the
+global stage.
+
+A particular study based on Syria is mentioned through Adams et
+al.~analysis. Bowles et al.~focuses on the start of the civil war crisis
+stemming from a drought that impacted the people with severe food
+insecurity (2015). Syria, a country known for its political instability,
+was plagued by a drought from 2007 to 2010 causing crop failures and
+agricultural production decreasing across all regions. This left about
+1.5 million people, including refugees from Iraq, battling food
+insecurity and discontent spreading among those left on their own
+without government subsidies (Bowles et al.~2015). The Syrian civil war
+followed after, occurring in 2011. The study from Bowles et al (2015)
+was the choice to include only Syria when the same drought impacted
+Jordan and Lebanon too. For a true analysis on the link between climate
+change and conflict, the inclusion of all countries impacted by the same
+drought could bring a different conclusion than what was assumed.
+
+Another attribute found in climate-conflict research, Adams et
+al.~(2018) found that countries experiencing more than 1,000
+battle-related deaths were mentioned about three times more in topics
+surrounding climate--conflict research compared to countries with fewer
+battle-related deaths. This can exaggerate the connection between
+climate change and violent conflict which significantly impacting the
+abulity for scientific communities wit incomplete information that can
+potentially harm vulnerable communities that are in need of public
+awareness and assistance. These studies, such as the ones focusing on
+data with keywords using ``conflict'' to find published articles, can
+overemphasize the connection.
+
+Beyond the incomplete representation, this can lead to stigmatization,
+such as people viewing some places as being more naturally violent than
+others. This stigmatization can hurt the appeal for investors or local
+people and international donors which can harm sustainable development.
+It changes from adaption with and adhering to the interest of the local
+people to one of intervention and fear of violence erupting into other
+areas causing geogrpahic instability. Therefore, leaving out areas
+without conflict can create a gap in knowledge on how people adapt to
+climate concerns and the impacts of it peacefully, which can be valuable
+for those in policymaking (Adams et al., 2018). These biases stemmed
+from scientists focusing on a few accessible regions that were known for
+political instability, thus overstating the link between climate change
+and violent conflict.
+
+\section{Limitations and Solutions}\label{limitations-and-solutions}
+
+Discussing the connection between climate change and conflict, there is
+weight behind a scientific community as the studies can impact the
+community through engaging with those involved in politics that are
+capable of responding or aiding the affected communities.
+
+\begin{itemize}
+\item
+  \textbf{Sampling bias:} selecting study groups that can prevent
+  meaningful comparisons, in this case only selecting regions
+  experiencing the same drought under different socio-political and
+  economic situations, whether there is a conflict present or not (Konno
+  et al.~2024).
+\item
+  \textbf{Streetlight Effect:} a convenience bias where researchers
+  study the places that are easiest to reach than ones with meaningful
+  comparison. (Adams et al.~2018)
+\end{itemize}
+
+A solution for the study from Bowles et al.~(2015) would be to compare
+countries experiencing the drought from 2007 to 2010, regardless of the
+conflict present as the question is to discover if there is a connection
+between the two variables: climate change and conflict.
+
+This could be studied like an elementary experiment with a control group
+to reference rather than having no other comparisons. For this study to
+truly analyze whether there is a link between climate change and
+conflict, there must be more studies on those experiencing similar or
+other climate impacts, without the stress of conflict since this would
+create a predictable outcome or misinterpret the connection almost by
+force. This would be classified as a coverage bias since there is not a
+full representation of those impacted by a drought, using the example
+from the analysis on Syria.
+
+Beyond the sampling or selection bias, there are further limitations
+that make explaining an event complex as it is entangled with numerous
+variables. There can be the inability to conduct long period studies to
+truly visualize climate impacting a region and its influence on
+conflict, as well as difference between countries, its political,
+economic, and sociological factors, and lastly, the environmental
+pressures communities face may differ from one another (Buhaug, 2015).
+The simplification that climate change causes conflicts to be overlooked
+and ignores variables that interact with each other to create complex
+situations.
+
+\section{A Way forward for an equitable
+future}\label{a-way-forward-for-an-equitable-future}
+
+The study on climate and conflict shouldn't be tossed out completely,
+but the analysis from the example done in Syria should disclose that the
+focus was only on areas known for war and that further study needs to be
+done for an accurate representation of whether there is a link between
+climate change and conflict.
+
+If further study is done besides a literature review, researchers may be
+able to establish themselves within the communities they are focusing on
+to get a clearer representation on the people impacted.
+
+Bias isn't the only concern, but with studies done in the region of
+focus, another ethical concern can occur which is helicopter science.
+The study can be about health and assisting those impacted by climate
+change, but the people within the study group can take notes then leave
+and never report back as read from the assigned reading when discussing
+environmental data justice during week 7 (Vera et al., 2019). A way
+forward is to replace helicopter science, or extractive science, with
+practices that are community-based, which can be a collaborative
+practice of utilizing other's knowledge and prioritizing their interests
+rather than what is thought to be important from an outside perspective.
+Thus, a zombie apocalypse in movies can magnify the entertainment factor
+to gain appeal for box-office records, but scientists should stick to
+presenting accurate information to aid community members that are facing
+real-life horror while representing their needs with ethical
+consideration.
+
+\subsection{References}\label{references}
+
+Adams, C., Ide, T., Barnett, J., \& Detges, A. (2018). Sampling bias in
+climate--conflict research. Nature Climate Change, 8,
+200--203.\href{https://doi.org/10.1038/s41558-018-0068-2}{available
+here}
+
+Bowles, D. C., Butler, C. D., \& Morisetti, N. (2015). Climate change,
+conflict and health. Journal of the Royal Society of Medicine, 108(10),
+390--395. \href{https://doi.org/10.1177/0141076815603234}{available
+here}
+
+Buhaug, H., Nordkvelle, J., Bernauer, T., Böhmelt, T., Brzoska, M.,
+Busby, J. W., Ciccone, A., Fjelde, H., Gartzke, E., Gleditsch, N. P.,
+Goldstone, J. A., Hegre, H., Holtermann, H., Koubi, V., Link, J. S. A.,
+Link, P. M., Lujala, P., O′Loughlin, J., Raleigh, C., \ldots{} von
+Uexkull, N. (2014). One effect to rule them all? A comment on climate
+and conflict. Climatic Change, 127(3--4), 391--397.
+\href{https://doi.org/10.1007/s10584-014-1266-1}{available here}
+
+Buhaug, H. (2015). Climate--conflict research: Some reflections on the
+way forward. WIREs Climate Change, 6, 269--275.
+\href{https://doi.org/10.1002/wcc.336}{available here}
+
+Konno, K., Gibbons, J., Lewis, R., \& Pullin, A. S. (2024). Potential
+types of bias when estimating causal effects in environmental research
+and how to interpret them. Environmental Evidence, 13, Article 1.
+\href{https://doi.org/10.1186/s13750-024-00324-7}{available here}
+
+Vera, L. A., Walker, D., Murphy, M., Mansfield, B., Mohamed Siad, L.,
+Ogden, J., \& EDGI. (2019). When data justice and environmental justice
+meet: Formulating a response to extractive logic through environmental
+data justice. Information, Communication \& Society, 22(7), 1012--1028.
+\href{https://doi.org/10.1080/1369118X.2019.1596293}{available here}
+
+
+
+
+\end{document}
