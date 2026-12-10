@@ -1,6 +1,6 @@
 ---
 title: "Fire Justice"
-description: "Utilizing EJ Screen for an analysis on the Eaton and Palisades Fire"
+description: "Utilizing EJ Index for an analysis on the Eaton and Palisades Fire"
 affiliation: 
 - University of California, Santa Barbara
 - Masters of Environmental Data Science at the Bren School
