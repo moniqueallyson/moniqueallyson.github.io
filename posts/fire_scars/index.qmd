@@ -460,7 +460,7 @@ print(f"Number of intersections for Palisades and Census Tracts: {len(pali_join)
 eaton_join = gpd.sjoin(p_census, eaton, how='inner', predicate='intersects')
 
 # Return number of intersection
-print(f"Number ofintersections for Eaton and Census Tracts: {len(eaton_join)}")
+print(f"Number of intersections for Eaton and Census Tracts: {len(eaton_join)}")
 ```
 
 #### Visualize the Intersection of the Fire Perimeter and EJI Census
@@ -509,8 +509,7 @@ eaton_census = gpd.clip(eaton_join, eaton)
 The focus is now on those fire scar perimeters and have excluded anything outside that was unaffected by the fires for both cities with their census tract boundaries, which is shown in the following map.
 
 ```{python}
-#| label: Clipped Map
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7,7))
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10,8))
 
 # Remove individual axis
 ax1.axis('off')
@@ -547,6 +546,7 @@ We will cover three `eji_variable`:
 - Use `E_AGE65`: Estimates of the percent of population aged 65 and older in each census tract were then sorted and assigned a percentile ranking.
 - Use `E_MINRTY`: Percentage of people who identify as Hispanic or Latino, or as any race other than non-Hispanic White.
 
+#### Percentage of Residents Age 65 year or older
 The first map depicts those in Palisades and Eaton who identified over the age of 65 or older. The entire Palisades map depicts a large portion of people older than 65, roughly above 30%, compared to those in Eaton where the sourthern area displays a small portion with about 27%. Palisades has a higher percentage of people who are over 65 years within the area that was affected by the fire.
 
 ```{python}
@@ -605,6 +605,8 @@ plt.tight_layout()
 plt.show()
 ```
 
+#### Percentage of Redidents with Income 200% below Federal Level
+
 Most of the census tracts display a slightly low percentage, roughly 15%, of residents with low-income. Though, Eaton may have slightly more representation of individuals facing hardship as the left corner of the fire scar perimeter is showing a community wit over 40% of residents experiencing low-income as defined by being 200% below federal level.
 
 ```{python}
@@ -659,6 +661,8 @@ cbar.set_label('Income 200% below Federal Level (%)')
 plt.tight_layout()
 plt.show()
 ```
+
+#### Percentage of Residents that Identify as Minorities based on Race or Ethnicity
 
 Minorities have been identified to be in the Eaton area, more so than Palisades. There are several census tracts displaying roughly 60% or more residents that identify as non-white in the Eaton area. While, in the Palisades area, there is about 40% or less.
 
@@ -716,7 +720,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### EJI conclusion
+### EJI Conclusion
 
 I chose three EJI variables to examine the city of Palisades and Eaton pertaining to the communities that were affected by the fires. As mentioned, a full story includes those who were affected even before the disaster event occurred. People over the age of 65 have a higher chance of having mobility or health issues that can limit their ability to evacuate even when given a warning. This increases their chances of remaining in a danger zone while a wildfire is advancing or actively burning in the vicinity. The other variable I chose focused on the percentage considered a minority based on race or ethnicity, as this may impact their chances of receiving aid or rescue after those in more affluent areas with a higher percentage of those identified as white. People in these areas may also be at higher risk if these are vulnerable zone that are prone to fire, such as drier grass or less trees. This is important as resources to extinguish the fires were divided and may not have been done equally. Lastly, poverty was examined, as those who are considered to have an income 200% below the federal level may have less resilience or ability to recover and rebuild. During an active wildfire and in the aftermath, these events affect communities disproportionately, as some may not have equal ability to evacuate, receive support, or return to pre-disaster status. These three variables can tell a complete story of how numerous people from different backgrounds, income, and physical ability are combatting different hardships when a natural disaster occurs in their community.
 
