@@ -597,7 +597,7 @@ ax2.axis('off')
 
 # Add shared colorbar at the bottom
 sm = plt.cm.ScalarMappable(cmap='inferno',norm=plt.Normalize(vmin=vmin, vmax=vmax))
-cbar_ax = fig.add_axes([0.25, 0.08, 0.5, 0.02])  # [left, bottom, width, height]
+cbar_ax = fig.add_axes([0.25, 0.08, 0.5, 0.02])  # left, bottom, width, height
 cbar = fig.colorbar(sm, cax=cbar_ax, orientation='horizontal')
 cbar.set_label('Age 65 and Older (%) ')
 
@@ -637,7 +637,7 @@ eaton_census.plot(
     ax=ax2)
 
 # Add basemap using contextily
-ctx.add_basemap(ax2, crs=eaton.crs, source=ctx.providers.OpenTopoMap, attributions=False)
+ctx.add_basemap(ax2, crs=eaton.crs, source=ctx.providers.OpenTopoMap, attribution=False)
 ctx.add_basemap(ax1, crs=palisades.crs, source=ctx.providers.OpenTopoMap, attribution=False)
 
 # Add title to identify perimeters
@@ -655,7 +655,7 @@ ax2.axis('off')
 
 # Add shared colorbar at the bottom
 sm = plt.cm.ScalarMappable(cmap='inferno', norm=plt.Normalize(vmin=vmin, vmax=vmax))
-cbar_ax = fig.add_axes([0.25, 0.08, 0.5, 0.02])  # [left, bottom, width, height]
+cbar_ax = fig.add_axes([0.25, 0.08, 0.5, 0.02])  # left, bottom, width, height
 cbar = fig.colorbar(sm, cax=cbar_ax, orientation='horizontal')
 cbar.set_label('Income 200% below Federal Level (%)')
 plt.tight_layout()
@@ -712,7 +712,7 @@ ax2.axis('off')
 
 # Add shared colorbar at the bottom
 sm = plt.cm.ScalarMappable(cmap='inferno', norm=plt.Normalize(vmin=vmin, vmax=vmax))
-cbar_ax = fig.add_axes([0.25, 0.08, 0.5, 0.02])  # [left, bottom, width, height]
+cbar_ax = fig.add_axes([0.25, 0.08, 0.5, 0.02])
 cbar = fig.colorbar(sm, cax=cbar_ax, orientation='horizontal')
 cbar.set_label('Minority Status (%)')
 
