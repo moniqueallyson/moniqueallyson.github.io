@@ -579,8 +579,8 @@ eaton_census.plot(
     ax=ax2)
 
 # Add basemap using contextily
-ctx.add_basemap(ax2, crs=eaton.crs, source=ctx.providers.OpenTopoMap)
-ctx.add_basemap(ax1, crs=palisades.crs, source=ctx.providers.OpenTopoMap)
+ctx.add_basemap(ax2, crs=eaton.crs, source=ctx.providers.OpenTopoMap, attribution=False)
+ctx.add_basemap(ax1, crs=palisades.crs, source=ctx.providers.OpenTopoMap, attribution=False)
 
 # Add title to identify perimeters
 ax2.set_title('Eaton Perimeter',
@@ -637,8 +637,8 @@ eaton_census.plot(
     ax=ax2)
 
 # Add basemap using contextily
-ctx.add_basemap(ax2, crs=eaton.crs, source=ctx.providers.OpenTopoMap)
-ctx.add_basemap(ax1, crs=palisades.crs, source=ctx.providers.OpenTopoMap)
+ctx.add_basemap(ax2, crs=eaton.crs, source=ctx.providers.OpenTopoMap, attributions=False)
+ctx.add_basemap(ax1, crs=palisades.crs, source=ctx.providers.OpenTopoMap, attribution=False)
 
 # Add title to identify perimeters
 ax2.set_title('Eaton Perimeter',
@@ -694,8 +694,8 @@ eaton_census.plot(
     ax=ax2)
 
 # Add basemap using contextily
-ctx.add_basemap(ax2, crs=eaton.crs, source=ctx.providers.OpenTopoMap)
-ctx.add_basemap(ax1, crs=palisades.crs, source=ctx.providers.OpenTopoMap)
+ctx.add_basemap(ax2, crs=eaton.crs, source=ctx.providers.OpenTopoMap, attribution=False)
+ctx.add_basemap(ax1, crs=palisades.crs, source=ctx.providers.OpenTopoMap, attribution=False)
 
 # Add title to identify perimeters
 ax2.set_title('Eaton Perimeter',
